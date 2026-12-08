@@ -2,6 +2,7 @@
 import Navbar from './components/Navbar.vue'
 import Centerblock from './components/Centerblock.vue'
 import Sidebar from './components/Sidebar.vue'
+import PlayerBar from './components/PlayerBar.vue'
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import Sidebar from './components/Sidebar.vue'
         <Centerblock />
         <Sidebar />
       </main>
+      <PlayerBar />
     </div>
   </div>
 </template>
