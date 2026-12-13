@@ -1,6 +1,5 @@
 <script setup>
-import Track from './Track.vue'
-import tracks from '../data/tracks.js'
+const { tracks, loading, error } = useTracks()
 </script>
 
 <template>
@@ -15,11 +14,19 @@ import tracks from '../data/tracks.js'
         </svg>
       </div>
     </div>
-    <div class="content__playlist playlist">
+
+    <div v-if="loading" class="content__playlist playlist">
+      <div class="playlist__status">Загрузка треков…</div>
+    </div>
+    <div v-else-if="error" class="content__playlist playlist">
+      <div class="playlist__status">
+        Не удалось загрузить треки. Проверьте подключение к интернету и обновите страницу
+      </div>
+    </div>
+    <div v-else class="content__playlist playlist">
       <Track v-for="track in tracks" :key="track.id" :track="track" />
     </div>
   </div>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

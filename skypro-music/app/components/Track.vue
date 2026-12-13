@@ -1,14 +1,27 @@
 <script setup>
-defineProps({
+const props = defineProps({
   track: {
     type: Object,
     required: true,
   },
 })
+
+const currentTrack = useState('currentTrack', () => null)
+
+const { isLiked, toggleLike } = useLikes()
+
+function selectTrack() {
+  currentTrack.value = props.track
+}
+
+function onLike() {
+  toggleLike(props.track)
+}
 </script>
 
+
 <template>
-  <div class="playlist__item">
+  <div class="playlist__item" @click="selectTrack">
     <div class="playlist__track track">
       <div class="track__title">
         <div class="track__title-image">
@@ -17,27 +30,39 @@ defineProps({
           </svg>
         </div>
         <div class="track__title-text">
-          <a class="track__title-link" href="http://">
-            {{ track.title }}
-            <span v-if="track.titleSpan" class="track__title-span">{{ track.titleSpan }}</span>
+          <a class="track__title-link" href="#" @click.prevent>
+            {{ track.name }}
           </a>
         </div>
       </div>
       <div class="track__author">
-        <a class="track__author-link" href="http://">{{ track.author }}</a>
+        <a class="track__author-link" href="#" @click.prevent>{{ track.author }}</a>
       </div>
       <div class="track__album">
-        <a class="track__album-link" href="http://">{{ track.album }}</a>
+        <a class="track__album-link" href="#" @click.prevent>{{ track.album }}</a>
       </div>
       <div class="track__time">
-        <svg class="track__time-svg">
+        <svg
+          class="track__time-svg"
+          :class="{ 'track__time-like-active': isLiked(track) }"
+          @click.stop="onLike"
+        >
           <use xlink:href="/img/icon/sprite.svg#icon-like"></use>
         </svg>
-        <span class="track__time-text">{{ track.time }}</span>
+        <span class="track__time-text">
+          {{ formatDuration(track.duration_in_seconds) }}
+        </span>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.playlist__item {
+  cursor: pointer;
+}
+
+.track__time-like-active {
+  fill: #6aeeb7;
+}
 </style>

@@ -219,6 +219,8 @@ body {
   -webkit-box-direction: normal;
   -ms-flex-direction: column;
   flex-direction: column;
+  height: calc(100vh - 302px);
+  overflow-y: auto;
 }
 
 .search__svg {
