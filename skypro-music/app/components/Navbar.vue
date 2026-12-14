@@ -1,4 +1,5 @@
 <script setup>
+const menuOpen = ref(false)
 </script>
 
 <template>
@@ -6,26 +7,25 @@
     <div class="nav__logo logo">
       <img class="logo__image" src="/img/logo.png" alt="Логотип" />
     </div>
-    <div class="nav__burger burger">
+    <div class="nav__burger burger" @click="menuOpen = !menuOpen">
       <span class="burger__line"></span>
       <span class="burger__line"></span>
       <span class="burger__line"></span>
     </div>
-    <div class="nav__menu menu">
+    <div v-show="menuOpen" class="nav__menu menu">
       <ul class="menu__list">
         <li class="menu__item">
-          <a href="#" class="menu__link">Главное</a>
+          <NuxtLink to="/" class="menu__link">Главное</NuxtLink>
         </li>
         <li class="menu__item">
-          <a href="#" class="menu__link">Мой плейлист</a>
+          <NuxtLink to="/my-playlist" class="menu__link">Мой плейлист</NuxtLink>
         </li>
         <li class="menu__item">
-          <a href="#" class="menu__link">Войти</a>
+          <NuxtLink to="/signin" class="menu__link">Войти</NuxtLink>
         </li>
       </ul>
     </div>
   </nav>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>
