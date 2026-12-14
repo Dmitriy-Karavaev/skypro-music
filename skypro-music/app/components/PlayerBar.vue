@@ -40,12 +40,12 @@ function playIndex(index) {
 }
 
 function next() {
-  const i = tracks.value.findIndex((t) => t.id === currentTrack.value?.id)
+  const i = tracks.value.findIndex((t) => t._id === currentTrack.value?._id)
   playIndex(i + 1)
 }
 
 function prev() {
-  const i = tracks.value.findIndex((t) => t.id === currentTrack.value?.id)
+  const i = tracks.value.findIndex((t) => t._id === currentTrack.value?._id)
   playIndex(i - 1)
 }
 

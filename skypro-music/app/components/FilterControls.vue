@@ -14,7 +14,9 @@ const years = computed(() =>
 )
 
 const genres = computed(() =>
-  [...new Set(tracks.value.map((t) => t.genre))].filter(Boolean).sort()
+  [...new Set(tracks.value.flatMap((t) => t.genre ?? []))]
+    .filter(Boolean)
+    .sort()
 )
 
 function toggleFilter(name) {
