@@ -868,5 +868,31 @@ body {
 }
 
 .volume__progress-line {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
   width: 109px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #6a6a6a;
+  cursor: pointer;
+}
+
+.volume__progress-line::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.volume__progress-line::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background-color: #ffffff;
+  cursor: pointer;
 }
