@@ -1,6 +1,4 @@
 <script setup>
-import { usePlayerStore } from '~/stores/player'
-
 const props = defineProps({
   track: {
     type: Object,
@@ -8,7 +6,6 @@ const props = defineProps({
   },
 })
 
-const playerStore = usePlayerStore()
 const { playTrack } = useAudioPlayer()
 const { isLiked, toggleLike } = useLikes()
 

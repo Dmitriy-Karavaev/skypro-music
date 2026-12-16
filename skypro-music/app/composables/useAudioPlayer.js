@@ -2,16 +2,16 @@ import { usePlayerStore } from '~/stores/player'
 
 export function useAudioPlayer() {
   const playerStore = usePlayerStore()
-  const { tracks } = useTracks()
-
-  // держим плейлист в хранилище актуальным
-  watch(tracks, (list) => playerStore.setPlaylist(list ?? []), { immediate: true })
 
   // инициализация: связываем тег <audio> со store
   const initPlayer = (element) => {
     if (!element) return
     playerStore.setAudioRef(element)
   }
+
+  // реальное состояние воспроизведения приходит из событий audio
+  const onPlay = () => playerStore.setPlaying(true)
+  const onPause = () => playerStore.setPlaying(false)
 
   // воспроизведение трека
   const playTrack = async (track) => {
@@ -25,20 +25,17 @@ export function useAudioPlayer() {
         playerStore.setProgress(0)
       }
       await playerStore.audioRef.play()
-      playerStore.setPlaying(true)
     } catch (error) {
-      playerStore.setPlaying(false)
+      // промис отклонён — события play не будет, флаг останется false
     }
   }
 
-  // пауза
+  // пауза: событие pause с тега само сбросит isPlaying
   const pauseTrack = () => {
-    if (!playerStore.audioRef) return
-    playerStore.audioRef.pause()
-    playerStore.setPlaying(false)
+    playerStore.audioRef?.pause()
   }
 
-  // переключение play/pause мгновенно, из одного места
+  // переключение play/pause из одного места
   const togglePlay = () => {
     if (!playerStore.audioRef) return
     if (playerStore.isPlaying) {
@@ -97,7 +94,6 @@ export function useAudioPlayer() {
 
   // конец трека — автоматически следующий
   const handleTrackEnd = () => {
-    playerStore.setPlaying(false)
     next()
   }
 
@@ -111,6 +107,8 @@ export function useAudioPlayer() {
 
   return {
     initPlayer,
+    onPlay,
+    onPause,
     playTrack,
     pauseTrack,
     togglePlay,

@@ -1,26 +1,22 @@
 <script setup>
-import { usePlayerStore } from '~/stores/player'
 import { storeToRefs } from 'pinia'
+import { usePlayerStore } from '~/stores/player'
+import { useAudioPlayer } from '~/composables/useAudioPlayer'
+import { useTracks } from '~/composables/useTracks'
 
 const playerStore = usePlayerStore()
-const { currentTrack, isPlaying, progress, volume } = storeToRefs(playerStore)
+const { tracks } = useTracks()
+
+// состояние для шаблона: иконка play/pause, прогресс, текущий трек, громкость
+const { isPlaying, progress, currentTrack, volume, playlist } = storeToRefs(playerStore)
 
 const {
-  initPlayer,
-  togglePlay,
-  handleTimeUpdate,
-  handleTrackEnd,
-  handleProgressClick,
-  updateVolume,
-  next,
-  prev,
+  initPlayer, onPlay, onPause, playTrack, pauseTrack, togglePlay,
+  handleTimeUpdate, handleTrackEnd, updateVolume, next, prev, handleProgressClick,
 } = useAudioPlayer()
 
-const audioRef = ref(null)
-
-onMounted(() => {
-  initPlayer(audioRef.value)
-})
+// плейлист устанавливаем один раз здесь, а не в каждом компоненте Track
+watch(tracks, (list) => playerStore.setPlaylist(list ?? []), { immediate: true })
 </script>
 
 <template>
@@ -106,23 +102,17 @@ onMounted(() => {
               </svg>
             </div>
             <div class="volume__progress _btn">
-              <input
-                class="volume__progress-line _btn"
-                type="range"
-                name="range"
-                min="0"
-                max="100"
-                step="1"
-                :value="volume"
-                @input="updateVolume"
-              />
+              <input class="volume__progress-line _btn" type="range" name="range" min="0" max="100" step="1"
+                :value="volume" @input="updateVolume"
+                :style="{ background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)` }" />
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <audio ref="audioRef" @timeupdate="handleTimeUpdate" @ended="handleTrackEnd"></audio>
+    <audio :ref="initPlayer" @play="onPlay" @pause="onPause" @timeupdate="handleTimeUpdate"
+      @ended="handleTrackEnd"></audio>
   </div>
 </template>
 
@@ -130,6 +120,7 @@ onMounted(() => {
 .bar__progress-fill {
   height: 100%;
   background-color: #ffffff;
+  transition: width 0.25s linear;
 }
 
 .player__btn-prev,
@@ -153,4 +144,5 @@ onMounted(() => {
   height: 14px;
   background-color: #6a6a6a;
 }
+
 </style>
