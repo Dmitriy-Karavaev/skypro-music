@@ -1,4 +1,8 @@
 <script setup>
+useHead({
+  title: 'Skypro.Music — Избранное',
+})
+
 const { likedTracks } = useLikes()
 </script>
 
@@ -8,7 +12,7 @@ const { likedTracks } = useLikes()
     <div class="centerblock__content">
       <Track
         v-for="track in likedTracks"
-        :key="track.name"
+        :key="track._id"
         :track="track"
       />
       <p v-if="likedTracks.length === 0" class="playlist__empty">

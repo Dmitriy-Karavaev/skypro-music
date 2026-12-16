@@ -1,7 +1,18 @@
+import { ref, watchEffect } from 'vue'
 import { usePlayerStore } from '~/stores/player'
 
 export function useAudioPlayer() {
   const playerStore = usePlayerStore()
+
+  // индикатор загрузки трека: горит с клика до подтверждения воспроизведения
+  const isLoading = ref(false)
+
+  // конец трека: если прогресс дошёл до 100 при играющем плеере — выключаем
+  watchEffect(() => {
+    if (playerStore.progress >= 100 && playerStore.isPlaying) {
+      playerStore.setPlaying(false)
+    }
+  })
 
   // инициализация: связываем тег <audio> со store
   const initPlayer = (element) => {
@@ -10,8 +21,14 @@ export function useAudioPlayer() {
   }
 
   // реальное состояние воспроизведения приходит из событий audio
-  const onPlay = () => playerStore.setPlaying(true)
-  const onPause = () => playerStore.setPlaying(false)
+  const onPlay = () => {
+    playerStore.setPlaying(true)
+    isLoading.value = false
+  }
+  const onPause = () => {
+    playerStore.setPlaying(false)
+    isLoading.value = false
+  }
 
   // воспроизведение трека
   const playTrack = async (track) => {
@@ -23,10 +40,12 @@ export function useAudioPlayer() {
         playerStore.setCurrentTrack(track)
         playerStore.audioRef.src = track.track_file
         playerStore.setProgress(0)
+        isLoading.value = true
       }
       await playerStore.audioRef.play()
     } catch (error) {
-      // промис отклонён — события play не будет, флаг останется false
+      // промис отклонён — события play не будет, гасим индикатор
+      isLoading.value = false
     }
   }
 
@@ -119,5 +138,6 @@ export function useAudioPlayer() {
     next,
     prev,
     handleProgressClick,
+    isLoading,
   }
 }

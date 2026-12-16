@@ -1,7 +1,6 @@
 <script setup>
 const { tracks } = useTracks()
-
-const activeFilter = ref(null)
+const filters = useFiltersStore()
 
 const authors = computed(() =>
   [...new Set(tracks.value.map((t) => t.author))].filter(Boolean).sort()
@@ -19,35 +18,48 @@ const genres = computed(() =>
     .sort()
 )
 
-function toggleFilter(name) {
-  activeFilter.value = activeFilter.value === name ? null : name
+// подсветка кнопки, по которой применён фильтр
+function isActive(type) {
+  return filters.filterValue?.type === type
 }
 </script>
 
 <template>
   <div class="centerblock__filter filter">
     <div class="filter__title">Искать по:</div>
-    <div class="filter__button button-author _btn-text" @click="toggleFilter('author')">
+    <div class="filter__button button-author _btn-text" :class="{ filter__button_active: isActive('author') }"
+      @click="filters.toggleFilter('author')">
       исполнителю
-      <div class="filter__popup" v-show="activeFilter === 'author'">
+      <div class="filter__popup" v-show="filters.activeFilter === 'author'">
         <ul class="filter__list">
-          <li v-for="author in authors" :key="author" class="filter__item">{{ author }}</li>
+          <li v-for="author in authors" :key="author" class="filter__item"
+            @click="filters.applyFilter('author', author)">
+            {{ author }}
+          </li>
         </ul>
       </div>
     </div>
-    <div class="filter__button button-year _btn-text" @click="toggleFilter('year')">
+    <div class="filter__button button-year _btn-text" :class="{ filter__button_active: isActive('year') }"
+      @click="filters.toggleFilter('year')">
       году выпуска
-      <div class="filter__popup" v-show="activeFilter === 'year'">
+      <div class="filter__popup" v-show="filters.activeFilter === 'year'">
         <ul class="filter__list">
-          <li v-for="year in years" :key="year" class="filter__item">{{ year }}</li>
+          <li v-for="year in years" :key="year" class="filter__item"
+            @click="filters.applyFilter('year', year)">
+            {{ year }}
+          </li>
         </ul>
       </div>
     </div>
-    <div class="filter__button button-genre _btn-text" @click="toggleFilter('genre')">
+    <div class="filter__button button-genre _btn-text" :class="{ filter__button_active: isActive('genre') }"
+      @click="filters.toggleFilter('genre')">
       жанру
-      <div class="filter__popup" v-show="activeFilter === 'genre'">
+      <div class="filter__popup" v-show="filters.activeFilter === 'genre'">
         <ul class="filter__list">
-          <li v-for="genre in genres" :key="genre" class="filter__item">{{ genre }}</li>
+          <li v-for="genre in genres" :key="genre" class="filter__item"
+            @click="filters.applyFilter('genre', genre)">
+            {{ genre }}
+          </li>
         </ul>
       </div>
     </div>
@@ -79,6 +91,16 @@ function toggleFilter(name) {
 .filter__item {
   color: #ffffff;
   cursor: pointer;
+}
+
+.filter__item:hover {
+  color: #b672ff;
+  text-decoration: underline;
+}
+
+.filter__button_active {
+  color: #b672ff;
+  border-color: #b672ff;
 }
 
 .filter__button {

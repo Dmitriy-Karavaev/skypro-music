@@ -16,5 +16,27 @@ export const useLikes = () => {
     }
   }
 
+  // восстановление лайков — только после гидратации, на клиенте
+  if (import.meta.client) {
+    onMounted(() => {
+      try {
+        const raw = localStorage.getItem('skypro-music:likes')
+        if (raw) likedTracks.value = JSON.parse(raw)
+      } catch {
+        localStorage.removeItem('skypro-music:likes')
+      }
+    })
+
+    watch(
+      likedTracks,
+      (list) => {
+        try {
+          localStorage.setItem('skypro-music:likes', JSON.stringify(list))
+        } catch {}
+      },
+      { deep: true },
+    )
+  }
+
   return { likedTracks, isLiked, toggleLike }
 }
