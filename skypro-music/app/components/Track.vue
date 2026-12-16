@@ -1,4 +1,6 @@
 <script setup>
+import { usePlayerStore } from '~/stores/player'
+
 const props = defineProps({
   track: {
     type: Object,
@@ -6,19 +8,14 @@ const props = defineProps({
   },
 })
 
-const currentTrack = useState('currentTrack', () => null)
-
+const playerStore = usePlayerStore()
+const { playTrack } = useAudioPlayer()
 const { isLiked, toggleLike } = useLikes()
 
-function selectTrack() {
-  currentTrack.value = props.track
-}
+const selectTrack = () => playTrack(props.track)
 
-function onLike() {
-  toggleLike(props.track)
-}
+const onLike = () => toggleLike(props.track)
 </script>
-
 
 <template>
   <div class="playlist__item" @click="selectTrack">

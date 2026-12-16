@@ -1,100 +1,33 @@
 <script setup>
-const { tracks } = useTracks()
+import { usePlayerStore } from '~/stores/player'
+import { storeToRefs } from 'pinia'
 
-const currentTrack = useState('currentTrack', () => null)
-const isPlaying = ref(false)
-const currentTime = ref(0)
-const volume = ref(0.5)
+const playerStore = usePlayerStore()
+const { currentTrack, isPlaying, progress, volume } = storeToRefs(playerStore)
 
-const audio = useTemplateRef('audio')
+const {
+  initPlayer,
+  togglePlay,
+  handleTimeUpdate,
+  handleTrackEnd,
+  handleProgressClick,
+  updateVolume,
+  next,
+  prev,
+} = useAudioPlayer()
 
-async function play() {
-  try {
-    await audio.value.play()
-    isPlaying.value = true
-  } catch (e) {
-    isPlaying.value = false
-  }
-}
+const audioRef = ref(null)
 
-function togglePlay() {
-  if (!audio.value) return
-  // если трек не выбран — стартуем с первого
-  if (!currentTrack.value && tracks.value.length) {
-    currentTrack.value = tracks.value[0]
-    return
-  }
-  if (isPlaying.value) {
-    audio.value.pause()
-    isPlaying.value = false
-  } else {
-    play()
-  }
-}
-
-function playIndex(index) {
-  const count = tracks.value.length
-  if (!count) return
-  const next = tracks.value[(index + count) % count]
-  currentTrack.value = next
-}
-
-function next() {
-  const i = tracks.value.findIndex((t) => t._id === currentTrack.value?._id)
-  playIndex(i + 1)
-}
-
-function prev() {
-  const i = tracks.value.findIndex((t) => t._id === currentTrack.value?._id)
-  playIndex(i - 1)
-}
-
-function onTimeUpdate() {
-  currentTime.value = audio.value.currentTime
-}
-
-function onEnded() {
-  if (isRepeat.value && currentTrack.value) {
-    audio.value.currentTime = 0
-    play()
-    return
-  }
-  next()
-}
-
-const progressPercent = computed(() => {
-  const total = currentTrack.value?.duration_in_seconds
-  if (!total || !currentTime.value) return 0
-  return (currentTime.value / Number(total)) * 100
+onMounted(() => {
+  initPlayer(audioRef.value)
 })
-
-const progressStyle = computed(() => ({
-  width: `${progressPercent.value}%`,
-}))
-
-watch(currentTrack, async (track) => {
-  currentTime.value = 0
-  isPlaying.value = false
-  if (track && audio.value) {
-    audio.value.volume = volume.value
-    await play()
-  }
-})
-
-watch(volume, (v) => {
-  if (audio.value) audio.value.volume = v
-})
-
-const isRepeat = ref(false)
-
-
 </script>
 
 <template>
   <div class="bar">
     <div class="bar__content">
-      <div class="bar__player-progress">
-        <div class="bar__progress-fill" :style="progressStyle"></div>
+      <div class="bar__player-progress" @click="handleProgressClick">
+        <div class="bar__progress-fill" :style="{ width: progress + '%' }"></div>
       </div>
       <div class="bar__player-block">
         <div class="bar__player player">
@@ -173,15 +106,23 @@ const isRepeat = ref(false)
               </svg>
             </div>
             <div class="volume__progress _btn">
-              <input class="volume__progress-line _btn" type="range" name="range" min="0" max="1" step="0.01"
-                v-model.number="volume" />
+              <input
+                class="volume__progress-line _btn"
+                type="range"
+                name="range"
+                min="0"
+                max="100"
+                step="1"
+                :value="volume"
+                @input="updateVolume"
+              />
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <audio ref="audio" :src="currentTrack?.track_file" @timeupdate="onTimeUpdate" @ended="onEnded"></audio>
+    <audio ref="audioRef" @timeupdate="handleTimeUpdate" @ended="handleTrackEnd"></audio>
   </div>
 </template>
 
