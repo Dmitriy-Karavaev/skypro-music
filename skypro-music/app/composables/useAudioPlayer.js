@@ -61,8 +61,9 @@ export function useAudioPlayer() {
       pauseTrack()
     } else if (playerStore.currentTrack) {
       playTrack(playerStore.currentTrack)
-    } else if (playerStore.playlist.length) {
-      playTrack(playerStore.playlist[0])
+    } else if (playerStore.activePlaylist.length) {
+      // старт без выбранного трека — играем первый по активному порядку
+      playTrack(playerStore.activePlaylist[0])
     }
   }
 
@@ -90,29 +91,29 @@ export function useAudioPlayer() {
     audio.volume = value / 100
   }
 
-  // навигация по плейлисту из store
-  const playIndex = (index) => {
-    const count = playerStore.playlist.length
-    if (!count) return
-    playTrack(playerStore.playlist[(index + count) % count])
-  }
-
+  // навигация по плейлисту через actions store:
+  // границы учитываются внутри store (canNext/canPrev)
   const next = () => {
-    const i = playerStore.playlist.findIndex(
-      (t) => t._id === playerStore.currentTrack?._id
-    )
-    playIndex(i + 1)
+    const track = playerStore.nextTrack()
+    if (track) playTrack(track)
   }
 
   const prev = () => {
-    const i = playerStore.playlist.findIndex(
-      (t) => t._id === playerStore.currentTrack?._id
-    )
-    playIndex(i - 1)
+    const track = playerStore.prevTrack()
+    if (track) playTrack(track)
   }
 
-  // конец трека — автоматически следующий
+  // конец трека: loop — играем текущий заново, иначе идём дальше
   const handleTrackEnd = () => {
+    if (playerStore.isLoop) {
+      const audio = playerStore.audioRef
+      if (audio) {
+        audio.currentTime = 0
+        audio.play()
+      }
+      return
+    }
+    // без loop на последнем треке просто останавливаемся
     next()
   }
 

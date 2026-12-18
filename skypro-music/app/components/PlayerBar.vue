@@ -5,15 +5,18 @@ import { useAudioPlayer } from '~/composables/useAudioPlayer'
 
 const playerStore = usePlayerStore()
 
-// состояние для шаблона: иконка play/pause, прогресс, текущий трек, громкость
-const { isPlaying, progress, currentTrack, volume } = storeToRefs(playerStore)
+// состояние для шаблона: иконка play/pause, прогресс, текущий трек, громкость,
+// режимы shuffle/loop и признак доступности переключения вперёд/назад
+const {
+  isPlaying, progress, currentTrack, volume,
+  isShuffle, isLoop, canNext, canPrev,
+} = storeToRefs(playerStore)
 
 const {
   initPlayer, onPlay, onPause, playTrack, pauseTrack, togglePlay,
   handleTimeUpdate, handleTrackEnd, updateVolume, next, prev, handleProgressClick,
   isLoading,
 } = useAudioPlayer()
-
 </script>
 
 <template>
@@ -25,7 +28,7 @@ const {
       <div class="bar__player-block">
         <div class="bar__player player">
           <div class="player__controls">
-            <div class="player__btn-prev" @click="prev">
+            <div class="player__btn-prev" :class="{ 'player__btn-prev_disabled': !canPrev }" @click="prev">
               <svg class="player__btn-prev-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-prev"></use>
               </svg>
@@ -41,17 +44,19 @@ const {
                 <span></span>
               </span>
             </div>
-            <div class="player__btn-next" @click="next">
+            <div class="player__btn-next" :class="{ 'player__btn-next_disabled': !canNext }" @click="next">
               <svg class="player__btn-next-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-next"></use>
               </svg>
             </div>
-            <div class="player__btn-repeat _btn-icon">
+            <div class="player__btn-repeat _btn-icon" :class="{ 'player__btn-icon_active': isLoop }"
+              @click="playerStore.toggleLoop()">
               <svg class="player__btn-repeat-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-repeat"></use>
               </svg>
             </div>
-            <div class="player__btn-shuffle _btn-icon">
+            <div class="player__btn-shuffle _btn-icon" :class="{ 'player__btn-icon_active': isShuffle }"
+              @click="playerStore.toggleShuffle()">
               <svg class="player__btn-shuffle-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-shuffle"></use>
               </svg>
@@ -123,8 +128,19 @@ const {
 
 .player__btn-prev,
 .player__btn-play,
-.player__btn-next {
+.player__btn-next,
+.player__btn-icon {
   cursor: pointer;
+}
+
+.player__btn-prev_disabled,
+.player__btn-next_disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.player__btn-icon_active svg {
+  fill: #ffffff;
 }
 
 .player__pause {
