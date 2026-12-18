@@ -1,16 +1,33 @@
+import { ref, watchEffect } from 'vue'
 import { usePlayerStore } from '~/stores/player'
 
 export function useAudioPlayer() {
   const playerStore = usePlayerStore()
-  const { tracks } = useTracks()
 
-  // держим плейлист в хранилище актуальным
-  watch(tracks, (list) => playerStore.setPlaylist(list ?? []), { immediate: true })
+  // индикатор загрузки трека: горит с клика до подтверждения воспроизведения
+  const isLoading = ref(false)
+
+  // конец трека: если прогресс дошёл до 100 при играющем плеере — выключаем
+  watchEffect(() => {
+    if (playerStore.progress >= 100 && playerStore.isPlaying) {
+      playerStore.setPlaying(false)
+    }
+  })
 
   // инициализация: связываем тег <audio> со store
   const initPlayer = (element) => {
     if (!element) return
     playerStore.setAudioRef(element)
+  }
+
+  // реальное состояние воспроизведения приходит из событий audio
+  const onPlay = () => {
+    playerStore.setPlaying(true)
+    isLoading.value = false
+  }
+  const onPause = () => {
+    playerStore.setPlaying(false)
+    isLoading.value = false
   }
 
   // воспроизведение трека
@@ -23,30 +40,30 @@ export function useAudioPlayer() {
         playerStore.setCurrentTrack(track)
         playerStore.audioRef.src = track.track_file
         playerStore.setProgress(0)
+        isLoading.value = true
       }
       await playerStore.audioRef.play()
-      playerStore.setPlaying(true)
     } catch (error) {
-      playerStore.setPlaying(false)
+      // промис отклонён — события play не будет, гасим индикатор
+      isLoading.value = false
     }
   }
 
-  // пауза
+  // пауза: событие pause с тега само сбросит isPlaying
   const pauseTrack = () => {
-    if (!playerStore.audioRef) return
-    playerStore.audioRef.pause()
-    playerStore.setPlaying(false)
+    playerStore.audioRef?.pause()
   }
 
-  // переключение play/pause мгновенно, из одного места
+  // переключение play/pause из одного места
   const togglePlay = () => {
     if (!playerStore.audioRef) return
     if (playerStore.isPlaying) {
       pauseTrack()
     } else if (playerStore.currentTrack) {
       playTrack(playerStore.currentTrack)
-    } else if (playerStore.playlist.length) {
-      playTrack(playerStore.playlist[0])
+    } else if (playerStore.activePlaylist.length) {
+      // старт без выбранного трека — играем первый по активному порядку
+      playTrack(playerStore.activePlaylist[0])
     }
   }
 
@@ -74,30 +91,29 @@ export function useAudioPlayer() {
     audio.volume = value / 100
   }
 
-  // навигация по плейлисту из store
-  const playIndex = (index) => {
-    const count = playerStore.playlist.length
-    if (!count) return
-    playTrack(playerStore.playlist[(index + count) % count])
-  }
-
+  // навигация по плейлисту через actions store:
+  // границы учитываются внутри store (canNext/canPrev)
   const next = () => {
-    const i = playerStore.playlist.findIndex(
-      (t) => t._id === playerStore.currentTrack?._id
-    )
-    playIndex(i + 1)
+    const track = playerStore.nextTrack()
+    if (track) playTrack(track)
   }
 
   const prev = () => {
-    const i = playerStore.playlist.findIndex(
-      (t) => t._id === playerStore.currentTrack?._id
-    )
-    playIndex(i - 1)
+    const track = playerStore.prevTrack()
+    if (track) playTrack(track)
   }
 
-  // конец трека — автоматически следующий
+  // конец трека: loop — играем текущий заново, иначе идём дальше
   const handleTrackEnd = () => {
-    playerStore.setPlaying(false)
+    if (playerStore.isLoop) {
+      const audio = playerStore.audioRef
+      if (audio) {
+        audio.currentTime = 0
+        audio.play()
+      }
+      return
+    }
+    // без loop на последнем треке просто останавливаемся
     next()
   }
 
@@ -111,6 +127,8 @@ export function useAudioPlayer() {
 
   return {
     initPlayer,
+    onPlay,
+    onPause,
     playTrack,
     pauseTrack,
     togglePlay,
@@ -121,5 +139,6 @@ export function useAudioPlayer() {
     next,
     prev,
     handleProgressClick,
+    isLoading,
   }
 }

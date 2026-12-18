@@ -1,26 +1,22 @@
 <script setup>
-import { usePlayerStore } from '~/stores/player'
 import { storeToRefs } from 'pinia'
+import { usePlayerStore } from '~/stores/player'
+import { useAudioPlayer } from '~/composables/useAudioPlayer'
 
 const playerStore = usePlayerStore()
-const { currentTrack, isPlaying, progress, volume } = storeToRefs(playerStore)
+
+// состояние для шаблона: иконка play/pause, прогресс, текущий трек, громкость,
+// режимы shuffle/loop и признак доступности переключения вперёд/назад
+const {
+  isPlaying, progress, currentTrack, volume,
+  isShuffle, isLoop, canNext, canPrev,
+} = storeToRefs(playerStore)
 
 const {
-  initPlayer,
-  togglePlay,
-  handleTimeUpdate,
-  handleTrackEnd,
-  handleProgressClick,
-  updateVolume,
-  next,
-  prev,
+  initPlayer, onPlay, onPause, playTrack, pauseTrack, togglePlay,
+  handleTimeUpdate, handleTrackEnd, updateVolume, next, prev, handleProgressClick,
+  isLoading,
 } = useAudioPlayer()
-
-const audioRef = ref(null)
-
-onMounted(() => {
-  initPlayer(audioRef.value)
-})
 </script>
 
 <template>
@@ -32,14 +28,15 @@ onMounted(() => {
       <div class="bar__player-block">
         <div class="bar__player player">
           <div class="player__controls">
-            <div class="player__btn-prev" @click="prev">
+            <div class="player__btn-prev" :class="{ 'player__btn-prev_disabled': !canPrev }" @click="prev">
               <svg class="player__btn-prev-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-prev"></use>
               </svg>
             </div>
 
             <div class="player__btn-play _btn" @click="togglePlay">
-              <svg v-if="!isPlaying" class="player__btn-play-svg">
+              <div v-if="isLoading" class="player__loader"></div>
+              <svg v-else-if="!isPlaying" class="player__btn-play-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-play"></use>
               </svg>
               <span v-else class="player__pause">
@@ -47,17 +44,19 @@ onMounted(() => {
                 <span></span>
               </span>
             </div>
-            <div class="player__btn-next" @click="next">
+            <div class="player__btn-next" :class="{ 'player__btn-next_disabled': !canNext }" @click="next">
               <svg class="player__btn-next-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-next"></use>
               </svg>
             </div>
-            <div class="player__btn-repeat _btn-icon">
+            <div class="player__btn-repeat _btn-icon" :class="{ 'player__btn-icon_active': isLoop }"
+              @click="playerStore.toggleLoop()">
               <svg class="player__btn-repeat-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-repeat"></use>
               </svg>
             </div>
-            <div class="player__btn-shuffle _btn-icon">
+            <div class="player__btn-shuffle _btn-icon" :class="{ 'player__btn-icon_active': isShuffle }"
+              @click="playerStore.toggleShuffle()">
               <svg class="player__btn-shuffle-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-shuffle"></use>
               </svg>
@@ -106,23 +105,17 @@ onMounted(() => {
               </svg>
             </div>
             <div class="volume__progress _btn">
-              <input
-                class="volume__progress-line _btn"
-                type="range"
-                name="range"
-                min="0"
-                max="100"
-                step="1"
-                :value="volume"
-                @input="updateVolume"
-              />
+              <input class="volume__progress-line _btn" type="range" name="range" min="0" max="100" step="1"
+                :value="volume" @input="updateVolume"
+                :style="{ background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)` }" />
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <audio ref="audioRef" @timeupdate="handleTimeUpdate" @ended="handleTrackEnd"></audio>
+    <audio :ref="initPlayer" @play="onPlay" @pause="onPause" @timeupdate="handleTimeUpdate"
+      @ended="handleTrackEnd"></audio>
   </div>
 </template>
 
@@ -130,12 +123,24 @@ onMounted(() => {
 .bar__progress-fill {
   height: 100%;
   background-color: #ffffff;
+  transition: width 0.25s linear;
 }
 
 .player__btn-prev,
 .player__btn-play,
-.player__btn-next {
+.player__btn-next,
+.player__btn-icon {
   cursor: pointer;
+}
+
+.player__btn-prev_disabled,
+.player__btn-next_disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.player__btn-icon_active svg {
+  fill: #ffffff;
 }
 
 .player__pause {
@@ -152,5 +157,20 @@ onMounted(() => {
   width: 2px;
   height: 14px;
   background-color: #6a6a6a;
+}
+
+.player__loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: player-spin 0.8s linear infinite;
+}
+
+@keyframes player-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>
