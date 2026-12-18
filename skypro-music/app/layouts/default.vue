@@ -6,6 +6,8 @@ useHead({
   ],
 })
 
+// деструктурируем: refs верхнего уровня Vue разворачивает в шаблоне сам
+const { isAuthenticated, logout } = useAuth()
 const menuOpen = ref(false)
 </script>
 
@@ -31,7 +33,17 @@ const menuOpen = ref(false)
                 <NuxtLink to="/favorites" class="menu__link">Мой плейлист</NuxtLink>
               </li>
               <li class="menu__item">
-                <NuxtLink to="/signin" class="menu__link">Войти</NuxtLink>
+                <ClientOnly>
+                  <NuxtLink v-if="!isAuthenticated" to="/signin" class="menu__link">
+                    Войти
+                  </NuxtLink>
+                  <button v-else class="menu__link menu__link_button" @click="logout">
+                    Выйти
+                  </button>
+                  <template #fallback>
+                    <NuxtLink to="/signin" class="menu__link">Войти</NuxtLink>
+                  </template>
+                </ClientOnly>
               </li>
             </ul>
           </div>
@@ -48,3 +60,15 @@ const menuOpen = ref(false)
     </div>
   </div>
 </template>
+
+<style scoped>
+.menu__link_button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+</style>

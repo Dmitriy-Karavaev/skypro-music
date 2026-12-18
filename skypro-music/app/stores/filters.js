@@ -6,6 +6,8 @@ export const useFiltersStore = defineStore('filters', {
     activeFilter: null,
     // применённый фильтр: { type, value } или null
     filterValue: null,
+    // сортировка по году: 'default' | 'desc' (сначала новые) | 'asc' (сначала старые)
+    sortOrder: 'default',
   }),
   actions: {
     toggleFilter(name) {
@@ -18,8 +20,14 @@ export const useFiltersStore = defineStore('filters', {
       this.filterValue = same ? null : { type, value }
       this.activeFilter = null
     },
+    setSortOrder(order) {
+      this.sortOrder = order
+      this.activeFilter = null
+    },
     reset() {
       this.filterValue = null
+      this.sortOrder = 'default'
     },
   },
 })
+

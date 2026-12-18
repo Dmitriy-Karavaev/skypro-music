@@ -88,8 +88,6 @@ body {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
   -webkit-box-pack: justify;
   -ms-flex-pack: justify;
   justify-content: space-between;
@@ -103,9 +101,8 @@ body {
 
 .main__centerblock {
   width: auto;
-  -webkit-box-flex: 3;
-  -ms-flex-positive: 3;
-  flex-grow: 3;
+  min-width: 0;
+  flex: 3 1 auto;
   padding: 20px 40px 20px 111px;
 }
 
@@ -170,6 +167,16 @@ body {
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
+}
+
+.menu__link_button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
 }
 
 .centerblock__search {

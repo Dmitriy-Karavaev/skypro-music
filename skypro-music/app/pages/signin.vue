@@ -12,11 +12,6 @@ const validationErrors = reactive({ email: '', password: '' })
 // ошибка от сервера (неверный логин/пароль, сервер недоступен)
 const serverError = ref('')
 
-// любой showError непустой → показываем ошибки
-const showError = computed(() =>
-  Boolean(validationErrors.email || validationErrors.password || serverError.value)
-)
-
 function validate() {
   validationErrors.email = ''
   validationErrors.password = ''
@@ -48,9 +43,15 @@ async function onSubmit() {
     const status = err?.status ?? err?.statusCode ?? err?.response?.status
     if (status === 401) {
       serverError.value = 'Пользователь с такой почтой и паролем не найден'
+    } else if (status === 400) {
+      serverError.value = err?.data?.detail ?? 'Проверьте правильность данных'
     } else {
-      const detail = err?.data?.detail ?? err?.data?.email?.[0] ?? err?.data?.username?.[0]
-      serverError.value = detail ?? 'Сервер не отвечает. Попробуйте позже'
+      showError(
+        createError({
+          statusCode: 503,
+          statusMessage: 'Сервер не отвечает. Попробуйте позже',
+        })
+      )
     }
   }
 }
@@ -91,7 +92,7 @@ async function onSubmit() {
         {{ serverError }}
       </p>
 
-      <button class="signin__button" type="submit" :disabled="busy">
+      <button class="signin__button" type="submit">
         Войти
       </button>
 

@@ -1,19 +1,8 @@
-const API_URL = 'https://skypro-music-api.skyeng.tech'
+const API_URL = 'https://webdev-music-003b5b991590.herokuapp.com'
 
 export const useAuth = () => {
   // данные пользователя доступны всему приложению
   const user = useState('auth:user', () => null)
-
-  if (import.meta.client) {
-    onMounted(() => {
-      try {
-        const raw = localStorage.getItem('skypro-music:user')
-        if (raw) user.value = JSON.parse(raw)
-      } catch {
-        localStorage.removeItem('skypro-music:user')
-      }
-    })
-  }
 
   async function login(email, password) {
     // /user/token/ и проверяет пару логин+пароль, и выдаёт токены
@@ -37,7 +26,7 @@ export const useAuth = () => {
     return userData
   }
 
-   async function signup(email, password, username) {
+  async function signup(email, password, username) {
     const userData = await $fetch(`${API_URL}/user/signup/`, {
       method: 'POST',
       body: { email, password, username },
@@ -59,5 +48,5 @@ export const useAuth = () => {
 
   const isAuthenticated = computed(() => !!user.value)
 
-  return { user, isAuthenticated, login, logout }
+  return { user, isAuthenticated, login, signup, logout }
 }

@@ -5,18 +5,28 @@ const { tracks, loading, error } = useTracks()
 const filters = useFiltersStore()
 const playerStore = usePlayerStore()
 
-// отфильтрованный список: показываем либо всё, либо совпадения по фильтру
+
+// отфильтрованный и отсортированный список
 const filteredTracks = computed(() => {
+  let list = tracks.value
+
   const f = filters.filterValue
-  if (!f) return tracks.value
-  return tracks.value.filter((t) => {
-    if (f.type === 'author') return t.author === f.value
-    if (f.type === 'year') {
-      return new Date(t.release_date).getFullYear() === Number(f.value)
-    }
-    if (f.type === 'genre') return (t.genre ?? []).includes(f.value)
-    return true
-  })
+  if (f) {
+    list = list.filter((t) => {
+      if (f.type === 'author') return t.author === f.value
+      if (f.type === 'genre') return (t.genre ?? []).includes(f.value)
+      return true
+    })
+  }
+
+  const time = (t) => new Date(t.release_date).getTime() || 0
+  if (filters.sortOrder === 'desc') {
+    list = [...list].sort((a, b) => time(b) - time(a)) // сначала новые
+  } else if (filters.sortOrder === 'asc') {
+    list = [...list].sort((a, b) => time(a) - time(b)) // сначала старые
+  }
+
+  return list
 })
 
 // плейлист плеера = то, что сейчас видно на экране

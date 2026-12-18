@@ -1,15 +1,30 @@
 <script setup>
+const { user, isAuthenticated, logout } = useAuth()
 </script>
 
 <template>
   <div class="main__sidebar sidebar">
     <div class="sidebar__personal">
-      <p class="sidebar__personal-name">Sergey.Ivanov</p>
-      <div class="sidebar__icon">
-        <svg>
-          <use xlink:href="/img/icon/sprite.svg#logout"></use>
-        </svg>
-      </div>
+      <ClientOnly>
+        <NuxtLink v-if="!isAuthenticated" to="/signin" class="sidebar__personal-name">
+          Войти
+        </NuxtLink>
+        <template v-else>
+          <p class="sidebar__personal-name">{{ user?.username }}</p>
+          <button
+            class="sidebar__icon sidebar__icon_button"
+            aria-label="Выйти"
+            @click="logout"
+          >
+            <svg>
+              <use xlink:href="/img/icon/sprite.svg#logout"></use>
+            </svg>
+          </button>
+        </template>
+        <template #fallback>
+          <NuxtLink to="/signin" class="sidebar__personal-name">Войти</NuxtLink>
+        </template>
+      </ClientOnly>
     </div>
     <div class="sidebar__block">
       <div class="sidebar__list">
@@ -34,4 +49,15 @@
 </template>
 
 <style scoped>
+.sidebar__icon_button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+
+.sidebar__personal-name {
+  text-decoration: none;
+}
 </style>

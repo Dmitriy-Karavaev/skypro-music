@@ -12,6 +12,18 @@ export const useTracks = () => {
   // статус запроса: pending = идёт загрузка
   const loading = computed(() => status.value === 'pending')
 
+  // ошибка запроса → показываем страницу ошибки
+  watch(error, (err) => {
+    if (err) {
+      showError(
+        createError({
+          statusCode: err.statusCode || err.status || 500,
+          statusMessage: 'Не удалось загрузить треки',
+        })
+      )
+    }
+  })
+
   return { tracks, loading, error }
 }
 

@@ -10,15 +10,6 @@ const password = ref('')
 const validationErrors = reactive({ username: '', email: '', password: '' })
 const serverError = ref('')
 
-const showError = computed(() =>
-  Boolean(
-    validationErrors.username ||
-      validationErrors.email ||
-      validationErrors.password ||
-      serverError.value
-  )
-)
-
 function validate() {
   validationErrors.username = ''
   validationErrors.email = ''
@@ -30,7 +21,7 @@ function validate() {
   }
 
   if (!email.value.trim()) {
-    validationErrors.email = 'Укажите почту'
+    validationErrors.email = 'Укажite почту'
   } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
     validationErrors.email = 'Некорректный формат почты'
   }
@@ -55,9 +46,19 @@ async function onSubmit() {
     const status = err?.status ?? err?.statusCode ?? err?.response?.status
     if (status === 401) {
       serverError.value = 'Пользователь с такой почтой и паролем не найден'
+    } else if (status === 400) {
+      const d = err?.data ?? {}
+      serverError.value =
+        d.email?.[0] ?? d.username?.[0] ?? d.password?.[0] ?? d.detail ?? 'Проверьте правильность данных'
+    } else if (status === 403) {
+      serverError.value = err?.data?.detail ?? 'Пользователь с такой почтой уже существует'
     } else {
-      const detail = err?.data?.detail ?? err?.data?.email?.[0] ?? err?.data?.username?.[0]
-      serverError.value = detail ?? 'Сервер не отвечает. Попробуйте позже'
+      showError(
+        createError({
+          statusCode: 503,
+          statusMessage: 'Сервер не отвечает. Попробуйте позже',
+        })
+      )
     }
   }
 }
