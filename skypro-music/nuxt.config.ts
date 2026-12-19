@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@pinia/nuxt'],
+  modules: ["@nuxt/eslint", "@nuxt/test-utils", "@pinia/nuxt", "@nuxt/image"],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/styles/style.css'],

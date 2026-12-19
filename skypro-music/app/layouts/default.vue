@@ -17,7 +17,7 @@ const menuOpen = ref(false)
       <main class="main">
         <nav class="main__nav nav">
           <div class="nav__logo logo">
-            <img class="logo__image" src="/img/logo.png" alt="Логотип" />
+            <NuxtImg class="logo__image" src="/img/logo.png" alt="Логотип" width="113" height="17" placeholder />
           </div>
           <div class="nav__burger burger" @click="menuOpen = !menuOpen">
             <span class="burger__line"></span>
