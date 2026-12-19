@@ -31,7 +31,7 @@ export function useAudioPlayer() {
   }
 
   // воспроизведение трека
-  const playTrack = async (track) => {
+    const playTrack = async (track) => {
     if (!track || !playerStore.audioRef) return
     try {
       // новый трек — сбрасываем источник и прогресс,
@@ -43,7 +43,7 @@ export function useAudioPlayer() {
         isLoading.value = true
       }
       await playerStore.audioRef.play()
-    } catch (error) {
+    } catch {
       // промис отклонён — события play не будет, гасим индикатор
       isLoading.value = false
     }

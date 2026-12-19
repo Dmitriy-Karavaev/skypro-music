@@ -29,12 +29,16 @@ export const usePlayerStore = defineStore('player', {
       state.isShuffle ? state.shuffledPlaylist : state.playlist,
     canNext() {
       if (!this.currentTrack) return false
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => t._id === this.currentTrack._id,
+      )
       return idx !== -1 && idx < this.activePlaylist.length - 1
     },
     canPrev() {
       if (!this.currentTrack) return false
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => t._id === this.currentTrack._id,
+      )
       return idx > 0
     },
   },
@@ -60,13 +64,17 @@ export const usePlayerStore = defineStore('player', {
     },
     nextTrack() {
       if (!this.canNext) return null
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => t._id === this.currentTrack._id,
+      )
       this.setCurrentTrack(this.activePlaylist[idx + 1])
       return this.currentTrack
     },
     prevTrack() {
       if (!this.canPrev) return null
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => t._id === this.currentTrack._id,
+      )
       this.setCurrentTrack(this.activePlaylist[idx - 1])
       return this.currentTrack
     },
@@ -87,3 +95,4 @@ export const usePlayerStore = defineStore('player', {
     },
   },
 })
+

@@ -13,7 +13,7 @@ const {
 } = storeToRefs(playerStore)
 
 const {
-  initPlayer, onPlay, onPause, playTrack, pauseTrack, togglePlay,
+  initPlayer, onPlay, onPause, togglePlay,
   handleTimeUpdate, handleTrackEnd, updateVolume, next, prev, handleProgressClick,
   isLoading,
 } = useAudioPlayer()
