@@ -32,7 +32,9 @@ export const useLikes = () => {
       (list) => {
         try {
           localStorage.setItem('skypro-music:likes', JSON.stringify(list))
-        } catch {}
+        } catch {
+           // ошибка ignored: при отсутствии сети считаем трек нелайкнутым
+        }
       },
       { deep: true },
     )

@@ -25,24 +25,28 @@ const sortOptions = [
 <template>
   <div class="centerblock__filter filter">
     <div class="filter__title">Искать по:</div>
-    <div class="filter__button button-author _btn-text" :class="{ filter__button_active: isActive('author') }"
+    <div
+class="filter__button button-author _btn-text" :class="{ filter__button_active: isActive('author') }"
       @click="filters.toggleFilter('author')">
       исполнителю
-      <div class="filter__popup" v-show="filters.activeFilter === 'author'">
+      <div v-show="filters.activeFilter === 'author'" class="filter__popup">
         <ul class="filter__list">
-          <li v-for="author in authors" :key="author" class="filter__item"
+          <li
+v-for="author in authors" :key="author" class="filter__item"
             @click="filters.applyFilter('author', author)">
             {{ author }}
           </li>
         </ul>
       </div>
     </div>
-    <div class="filter__button button-year _btn-text" :class="{ filter__button_active: isYearActive() }"
+    <div
+class="filter__button button-year _btn-text" :class="{ filter__button_active: isYearActive() }"
       @click="filters.toggleFilter('year')">
       году выпуска
-      <div class="filter__popup" v-show="filters.activeFilter === 'year'">
+      <div v-show="filters.activeFilter === 'year'" class="filter__popup">
         <ul class="filter__list">
-          <li v-for="option in sortOptions" :key="option.value" class="filter__item"
+          <li
+v-for="option in sortOptions" :key="option.value" class="filter__item"
             :class="{ filter__item_active: filters.sortOrder === option.value }"
             @click="filters.setSortOrder(option.value)">
             {{ option.label }}
@@ -50,12 +54,14 @@ const sortOptions = [
         </ul>
       </div>
     </div>
-    <div class="filter__button button-genre _btn-text" :class="{ filter__button_active: isActive('genre') }"
+    <div
+class="filter__button button-genre _btn-text" :class="{ filter__button_active: isActive('genre') }"
       @click="filters.toggleFilter('genre')">
       жанру
-      <div class="filter__popup" v-show="filters.activeFilter === 'genre'">
+      <div v-show="filters.activeFilter === 'genre'" class="filter__popup">
         <ul class="filter__list">
-          <li v-for="genre in genres" :key="genre" class="filter__item"
+          <li
+v-for="genre in genres" :key="genre" class="filter__item"
             @click="filters.applyFilter('genre', genre)">
             {{ genre }}
           </li>

@@ -20,7 +20,7 @@ const onLike = () => toggleLike(props.track)
       <div class="track__title">
         <div class="track__title-image">
           <svg class="track__title-svg">
-            <use xlink:href="/img/icon/sprite.svg#icon-note"></use>
+            <use xlink:href="/img/icon/sprite.svg#icon-note" />
           </svg>
         </div>
         <div class="track__title-text">
@@ -41,7 +41,7 @@ const onLike = () => toggleLike(props.track)
           :class="{ 'track__time-like-active': isLiked(track) }"
           @click.stop="onLike"
         >
-          <use xlink:href="/img/icon/sprite.svg#icon-like"></use>
+          <use xlink:href="/img/icon/sprite.svg#icon-like" />
         </svg>
         <span class="track__time-text">
           {{ formatDuration(track.duration_in_seconds) }}

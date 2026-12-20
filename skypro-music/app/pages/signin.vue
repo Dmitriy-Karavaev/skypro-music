@@ -63,7 +63,7 @@ async function onSubmit() {
           placeholder="Почта"
           autocomplete="email"
           :class="{ signin__input_error: validationErrors.email }"
-        />
+        >
         <span v-if="validationErrors.email" class="signin__error">
           {{ validationErrors.email }}
         </span>
@@ -78,13 +78,13 @@ async function onSubmit() {
           placeholder="Пароль"
           autocomplete="current-password"
           :class="{ signin__input_error: validationErrors.password }"
-        />
+        >
         <span v-if="validationErrors.password" class="signin__error">
           {{ validationErrors.password }}
         </span>
       </label>
 
-      <Notification :show="!!serverError" :message="serverError" />
+      <NotificationBar :show="!!serverError" :message="serverError" />
 
       <button class="signin__button" type="submit">
         Войти

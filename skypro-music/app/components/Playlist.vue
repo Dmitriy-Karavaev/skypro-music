@@ -1,12 +1,9 @@
 <script setup>
-import { watch } from 'vue'
 
 const { tracks, loading, error } = useTracks()
 const filters = useFiltersStore()
 const playerStore = usePlayerStore()
-
-
-// отфильтрованный и отсортированный список
+ 
 const filteredTracks = computed(() => {
   let list = tracks.value
 
@@ -28,8 +25,7 @@ const filteredTracks = computed(() => {
 
   return list
 })
-
-// плейлист плеера = то, что сейчас видно на экране
+ 
 watch(
   filteredTracks,
   (list) => {
@@ -50,7 +46,7 @@ watch(
       <div class="playlist-title__col col03">Альбом</div>
       <div class="playlist-title__col col04">
         <svg class="playlist-title__svg">
-          <use xlink:href="/img/icon/sprite.svg#icon-watch"></use>
+          <use xlink:href="/img/icon/sprite.svg#icon-watch" />
         </svg>
       </div>
     </div>
@@ -67,9 +63,8 @@ watch(
       <div class="playlist__status">Ничего не найдено по выбранному фильтру</div>
     </div>
     <div v-else class="content__playlist playlist">
-      <Track v-for="track in filteredTracks" :key="track._id" :track="track" />
+      <TrackItem v-for="track in filteredTracks" :key="trackId(track)" :track="track" />
     </div>
   </div>
 </template>
 
-<style scoped></style>

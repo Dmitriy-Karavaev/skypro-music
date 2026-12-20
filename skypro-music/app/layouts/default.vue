@@ -14,9 +14,9 @@ const menuOpen = ref(false)
 
           </div>
           <div class="nav__burger burger" @click="menuOpen = !menuOpen">
-            <span class="burger__line"></span>
-            <span class="burger__line"></span>
-            <span class="burger__line"></span>
+            <span class="burger__line" />
+            <span class="burger__line" />
+            <span class="burger__line" />
           </div>
           <div v-show="menuOpen" class="nav__menu menu">
             <ul class="menu__list">
@@ -47,7 +47,7 @@ const menuOpen = ref(false)
           <slot />
         </div>
 
-        <Sidebar />
+        <SideBar />
       </main>
 
       <PlayerBar />

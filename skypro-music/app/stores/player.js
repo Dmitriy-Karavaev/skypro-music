@@ -10,6 +10,9 @@ export function shuffleArray(arr) {
   return copy
 }
 
+// единый ключ трека независимо от формата API (_id или id)
+export const trackId = (t) => t._id ?? t.id
+
 export const usePlayerStore = defineStore('player', {
   state: () => ({
     currentTrack: null,
@@ -29,12 +32,16 @@ export const usePlayerStore = defineStore('player', {
       state.isShuffle ? state.shuffledPlaylist : state.playlist,
     canNext() {
       if (!this.currentTrack) return false
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => trackId(t) === trackId(this.currentTrack),
+      )
       return idx !== -1 && idx < this.activePlaylist.length - 1
     },
     canPrev() {
       if (!this.currentTrack) return false
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => trackId(t) === trackId(this.currentTrack),
+      )
       return idx > 0
     },
   },
@@ -45,7 +52,7 @@ export const usePlayerStore = defineStore('player', {
     },
     setPlaylist(tracks) {
       this.playlist = tracks ?? []
-      // при включённом шаффле пересобираем случайный порядок под новый список
+      
       if (this.isShuffle) this.shuffledPlaylist = shuffleArray(this.playlist)
     },
     setShuffle(value) {
@@ -60,13 +67,17 @@ export const usePlayerStore = defineStore('player', {
     },
     nextTrack() {
       if (!this.canNext) return null
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => trackId(t) === trackId(this.currentTrack),
+      )
       this.setCurrentTrack(this.activePlaylist[idx + 1])
       return this.currentTrack
     },
     prevTrack() {
       if (!this.canPrev) return null
-      const idx = this.activePlaylist.findIndex((t) => t.id === this.currentTrack.id)
+      const idx = this.activePlaylist.findIndex(
+        (t) => trackId(t) === trackId(this.currentTrack),
+      )
       this.setCurrentTrack(this.activePlaylist[idx - 1])
       return this.currentTrack
     },
