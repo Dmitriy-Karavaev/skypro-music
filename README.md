@@ -9,7 +9,7 @@
 
 ## Структура
 
-- `src/components` — компоненты интерфейса: Navbar, Sidebar, Centerblock, FilterControls, Playlist, Track, PlayerBar
+- `src/components` — компоненты интерфейса: NavBar, SideBar, CenterBlock, FilterControls, PlayList, TrackItem, PlayerBar
 - `src/data/tracks.js` — данные треков
 - `public` — статические файлы (шрифты, иконки)
 
