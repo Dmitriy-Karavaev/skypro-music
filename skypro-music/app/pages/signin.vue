@@ -1,4 +1,8 @@
 <script setup>
+definePageMeta({
+  layout: 'auth',
+})
+
 useHead({ title: 'Skypro.Music — Вход' })
 
 const auth = useAuth()
@@ -13,21 +17,9 @@ const validationErrors = reactive({ email: '', password: '' })
 const serverError = ref('')
 
 function validate() {
-  validationErrors.email = ''
-  validationErrors.password = ''
+  validationErrors.email = validateEmail(email.value)
+  validationErrors.password = validatePassword(password.value)
   serverError.value = ''
-
-  if (!email.value.trim()) {
-    validationErrors.email = 'Укажите почту'
-  } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
-    validationErrors.email = 'Некорректный формат почты'
-  }
-
-  if (!password.value) {
-    validationErrors.password = 'Укажите пароль'
-  } else if (password.value.length < 8) {
-    validationErrors.password = 'Пароль должен быть не короче 8 символов'
-  }
 
   return !validationErrors.email && !validationErrors.password
 }
@@ -62,35 +54,37 @@ async function onSubmit() {
     <h2 class="centerblock__h2">Вход</h2>
 
     <form class="signin__form" novalidate @submit.prevent="onSubmit">
-      <label class="signin__field">
+      <label class="signin__field" for="signin-email">
         <input
+          id="signin-email"
           v-model="email"
+          name="email"
           type="email"
           placeholder="Почта"
           autocomplete="email"
           :class="{ signin__input_error: validationErrors.email }"
-        />
+        >
         <span v-if="validationErrors.email" class="signin__error">
           {{ validationErrors.email }}
         </span>
       </label>
 
-      <label class="signin__field">
+      <label class="signin__field" for="signin-password">
         <input
+          id="signin-password"
           v-model="password"
+          name="password"
           type="password"
           placeholder="Пароль"
           autocomplete="current-password"
           :class="{ signin__input_error: validationErrors.password }"
-        />
+        >
         <span v-if="validationErrors.password" class="signin__error">
           {{ validationErrors.password }}
         </span>
       </label>
 
-      <p v-if="serverError" class="signin__error signin__error_server">
-        {{ serverError }}
-      </p>
+      <NotificationBar :show="!!serverError" :message="serverError" />
 
       <button class="signin__button" type="submit">
         Войти

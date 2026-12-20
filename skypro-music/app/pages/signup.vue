@@ -1,4 +1,8 @@
 <script setup>
+definePageMeta({
+  layout: 'auth',
+})
+
 useHead({ title: 'Skypro.Music — Регистрация' })
 
 const auth = useAuth()
@@ -11,28 +15,11 @@ const validationErrors = reactive({ username: '', email: '', password: '' })
 const serverError = ref('')
 
 function validate() {
-  validationErrors.username = ''
-  validationErrors.email = ''
-  validationErrors.password = ''
+  validationErrors.email = validateEmail(email.value)
+  validationErrors.password = validatePassword(password.value)
   serverError.value = ''
 
-  if (!username.value.trim()) {
-    validationErrors.username = 'Укажите имя'
-  }
-
-  if (!email.value.trim()) {
-    validationErrors.email = 'Укажite почту'
-  } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
-    validationErrors.email = 'Некорректный формат почты'
-  }
-
-  if (!password.value) {
-    validationErrors.password = 'Укажите пароль'
-  } else if (password.value.length < 8) {
-    validationErrors.password = 'Пароль должен быть не короче 8 символов'
-  }
-
-  return !validationErrors.username && !validationErrors.email && !validationErrors.password
+  return !validationErrors.email && !validationErrors.password
 }
 
 async function onSubmit() {
@@ -69,40 +56,46 @@ async function onSubmit() {
     <h2 class="centerblock__h2">Регистрация</h2>
 
     <form class="signup__form" novalidate @submit.prevent="onSubmit">
-      <label class="signup__field">
+      <label class="signup__field" for="signup-username">
         <input
+          id="signup-username"
           v-model="username"
+          name="username"
           type="text"
           placeholder="Имя"
           autocomplete="name"
           :class="{ signup__input_error: validationErrors.username }"
-        />
+        >
         <span v-if="validationErrors.username" class="signup__error">
           {{ validationErrors.username }}
         </span>
       </label>
 
-      <label class="signup__field">
+      <label class="signup__field" for="signup-email">
         <input
+          id="signup-email"
           v-model="email"
+          name="email"
           type="email"
-          placeholder="Почта"
+          placeholder="Почta"
           autocomplete="email"
           :class="{ signup__input_error: validationErrors.email }"
-        />
+        >
         <span v-if="validationErrors.email" class="signup__error">
           {{ validationErrors.email }}
         </span>
       </label>
 
-      <label class="signup__field">
+      <label class="signup__field" for="signup-password">
         <input
+          id="signup-password"
           v-model="password"
+          name="password"
           type="password"
           placeholder="Пароль"
           autocomplete="new-password"
           :class="{ signup__input_error: validationErrors.password }"
-        />
+        >
         <span v-if="validationErrors.password" class="signup__error">
           {{ validationErrors.password }}
         </span>
@@ -120,6 +113,7 @@ async function onSubmit() {
     </form>
   </div>
 </template>
+
 
 <style scoped>
 .signup__form {

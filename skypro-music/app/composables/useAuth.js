@@ -1,11 +1,11 @@
 const API_URL = 'https://webdev-music-003b5b991590.herokuapp.com'
 
 export const useAuth = () => {
-  // данные пользователя доступны всему приложению
-  const user = useState('auth:user', () => null)
+  // данные о пользователе теперь живут в store
+  const userStore = useUserStore()
 
   async function login(email, password) {
-    // /user/token/ и проверяет пару логин+пароль, и выдаёт токены
+    // /user/token/ проверяет пару логин+пароль и выдаёт токены
     const tokens = await $fetch(`${API_URL}/user/token/`, {
       method: 'POST',
       body: { email, password },
@@ -16,11 +16,11 @@ export const useAuth = () => {
       body: { email, password },
     })
 
-    user.value = userData
+    // сохранение данных при входе — через action стора
+    userStore.setUser(userData)
 
     if (import.meta.client) {
       localStorage.setItem('skypro-music:tokens', JSON.stringify(tokens))
-      localStorage.setItem('skypro-music:user', JSON.stringify(userData))
     }
 
     return userData
@@ -38,15 +38,15 @@ export const useAuth = () => {
   }
 
   function logout() {
-    user.value = null
+    // стирание данных при выходе — через action стора
+    userStore.clearUser()
     if (import.meta.client) {
       localStorage.removeItem('skypro-music:tokens')
-      localStorage.removeItem('skypro-music:user')
     }
     navigateTo('/')
   }
 
-  const isAuthenticated = computed(() => !!user.value)
+  const isAuthenticated = computed(() => userStore.isAuthenticated)
 
-  return { user, isAuthenticated, login, signup, logout }
+  return { user: computed(() => userStore.user), isAuthenticated, login, signup, logout }
 }

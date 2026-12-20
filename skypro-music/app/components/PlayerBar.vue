@@ -1,19 +1,14 @@
 <script setup>
-import { storeToRefs } from 'pinia'
-import { usePlayerStore } from '~/stores/player'
-import { useAudioPlayer } from '~/composables/useAudioPlayer'
 
 const playerStore = usePlayerStore()
 
-// состояние для шаблона: иконка play/pause, прогресс, текущий трек, громкость,
-// режимы shuffle/loop и признак доступности переключения вперёд/назад
 const {
   isPlaying, progress, currentTrack, volume,
   isShuffle, isLoop, canNext, canPrev,
 } = storeToRefs(playerStore)
 
 const {
-  initPlayer, onPlay, onPause, playTrack, pauseTrack, togglePlay,
+  initPlayer, onPlay, onPause, togglePlay,
   handleTimeUpdate, handleTrackEnd, updateVolume, next, prev, handleProgressClick,
   isLoading,
 } = useAudioPlayer()
@@ -23,42 +18,40 @@ const {
   <div class="bar">
     <div class="bar__content">
       <div class="bar__player-progress" @click="handleProgressClick">
-        <div class="bar__progress-fill" :style="{ width: progress + '%' }"></div>
+        <div class="bar__progress-fill" :style="{ width: progress + '%' }" />
       </div>
       <div class="bar__player-block">
         <div class="bar__player player">
           <div class="player__controls">
             <div class="player__btn-prev" :class="{ 'player__btn-prev_disabled': !canPrev }" @click="prev">
               <svg class="player__btn-prev-svg">
-                <use xlink:href="/img/icon/sprite.svg#icon-prev"></use>
+                <use xlink:href="/img/icon/sprite.svg#icon-prev" />
               </svg>
             </div>
 
             <div class="player__btn-play _btn" @click="togglePlay">
-              <div v-if="isLoading" class="player__loader"></div>
+              <div v-if="isLoading" class="player__loader" />
               <svg v-else-if="!isPlaying" class="player__btn-play-svg">
-                <use xlink:href="/img/icon/sprite.svg#icon-play"></use>
+                <use xlink:href="/img/icon/sprite.svg#icon-play" />
               </svg>
               <span v-else class="player__pause">
-                <span></span>
-                <span></span>
+                <span />
+                <span />
               </span>
             </div>
             <div class="player__btn-next" :class="{ 'player__btn-next_disabled': !canNext }" @click="next">
               <svg class="player__btn-next-svg">
-                <use xlink:href="/img/icon/sprite.svg#icon-next"></use>
+                <use xlink:href="/img/icon/sprite.svg#icon-next" />
               </svg>
             </div>
-            <div class="player__btn-repeat _btn-icon" :class="{ 'player__btn-icon_active': isLoop }"
-              @click="playerStore.toggleLoop()">
+            <div class="player__btn-repeat _btn-icon" :class="{ 'player__btn-icon_active': isLoop }" @click="playerStore.toggleLoop()">
               <svg class="player__btn-repeat-svg">
-                <use xlink:href="/img/icon/sprite.svg#icon-repeat"></use>
+                <use xlink:href="/img/icon/sprite.svg#icon-repeat" />
               </svg>
             </div>
-            <div class="player__btn-shuffle _btn-icon" :class="{ 'player__btn-icon_active': isShuffle }"
-              @click="playerStore.toggleShuffle()">
+            <div class="player__btn-shuffle _btn-icon" :class="{ 'player__btn-icon_active': isShuffle }" @click="playerStore.toggleShuffle()">
               <svg class="player__btn-shuffle-svg">
-                <use xlink:href="/img/icon/sprite.svg#icon-shuffle"></use>
+                <use xlink:href="/img/icon/sprite.svg#icon-shuffle" />
               </svg>
             </div>
           </div>
@@ -67,7 +60,7 @@ const {
             <div class="track-play__contain">
               <div class="track-play__image">
                 <svg class="track-play__svg">
-                  <use xlink:href="/img/icon/sprite.svg#icon-note"></use>
+                  <use xlink:href="/img/icon/sprite.svg#icon-note" />
                 </svg>
               </div>
               <div class="track-play__author">
@@ -85,12 +78,12 @@ const {
             <div class="track-play__like-dis">
               <div class="track-play__like _btn-icon">
                 <svg class="track-play__like-svg">
-                  <use xlink:href="/img/icon/sprite.svg#icon-like"></use>
+                  <use xlink:href="/img/icon/sprite.svg#icon-like" />
                 </svg>
               </div>
               <div class="track-play__dislike _btn-icon">
                 <svg class="track-play__dislike-svg">
-                  <use xlink:href="/img/icon/sprite.svg#icon-dislike"></use>
+                  <use xlink:href="/img/icon/sprite.svg#icon-dislike" />
                 </svg>
               </div>
             </div>
@@ -101,21 +94,18 @@ const {
           <div class="volume__content">
             <div class="volume__image">
               <svg class="volume__svg">
-                <use xlink:href="/img/icon/sprite.svg#icon-volume"></use>
+                <use xlink:href="/img/icon/sprite.svg#icon-volume" />
               </svg>
             </div>
             <div class="volume__progress _btn">
-              <input class="volume__progress-line _btn" type="range" name="range" min="0" max="100" step="1"
-                :value="volume" @input="updateVolume"
-                :style="{ background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)` }" />
+              <input class="volume__progress-line _btn" type="range" name="range" min="0" max="100" step="1" :value="volume" :style="{ background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)` }" @input="updateVolume" >
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <audio :ref="initPlayer" @play="onPlay" @pause="onPause" @timeupdate="handleTimeUpdate"
-      @ended="handleTrackEnd"></audio>
+    <audio :ref="initPlayer" @play="onPlay" @pause="onPause" @timeupdate="handleTimeUpdate" @ended="handleTrackEnd" />
   </div>
 </template>
 

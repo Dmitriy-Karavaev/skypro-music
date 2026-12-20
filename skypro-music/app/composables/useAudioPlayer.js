@@ -1,11 +1,15 @@
 import { ref, watchEffect } from 'vue'
-import { usePlayerStore } from '~/stores/player'
+import { trackId, usePlayerStore } from '~/stores/player'
 
 export function useAudioPlayer() {
   const playerStore = usePlayerStore()
 
   // индикатор загрузки трека: горит с клика до подтверждения воспроизведения
   const isLoading = ref(false)
+
+  // идентификатор трека, реально загруженного в <audio> сейчас
+  // нужен потому, что currentTrack в store меняется раньше, чем источник аудио
+  let loadedTrackId = null
 
   // конец трека: если прогресс дошёл до 100 при играющем плеере — выключаем
   watchEffect(() => {
@@ -35,15 +39,18 @@ export function useAudioPlayer() {
     if (!track || !playerStore.audioRef) return
     try {
       // новый трек — сбрасываем источник и прогресс,
-      // тот же трек — просто продолжаем с паузы
-      if (playerStore.currentTrack?._id !== track._id) {
+      // тот же трек — просто продолжаем с паузы.
+      // сравниваем с тем, что реально загружено в аудио, а не с currentTrack:
+      // nextTrack/prevTrack уже успевают поменять его в store до этого вызова
+      if (loadedTrackId !== trackId(track)) {
+        loadedTrackId = trackId(track)
         playerStore.setCurrentTrack(track)
         playerStore.audioRef.src = track.track_file
         playerStore.setProgress(0)
         isLoading.value = true
       }
       await playerStore.audioRef.play()
-    } catch (error) {
+    } catch {
       // промис отклонён — события play не будет, гасим индикатор
       isLoading.value = false
     }
