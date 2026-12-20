@@ -96,9 +96,7 @@ async function onSubmit() {
         </span>
       </label>
 
-      <p v-if="serverError" class="signin__error signin__error_server">
-        {{ serverError }}
-      </p>
+      <Notification :show="!!serverError" :message="serverError" />
 
       <button class="signin__button" type="submit">
         Войти
