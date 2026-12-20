@@ -15,28 +15,11 @@ const validationErrors = reactive({ username: '', email: '', password: '' })
 const serverError = ref('')
 
 function validate() {
-  validationErrors.username = ''
-  validationErrors.email = ''
-  validationErrors.password = ''
+  validationErrors.email = validateEmail(email.value)
+  validationErrors.password = validatePassword(password.value)
   serverError.value = ''
 
-  if (!username.value.trim()) {
-    validationErrors.username = 'Укажите имя'
-  }
-
-  if (!email.value.trim()) {
-    validationErrors.email = 'Укажite почту'
-  } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
-    validationErrors.email = 'Некорректный формат почты'
-  }
-
-  if (!password.value) {
-    validationErrors.password = 'Укажите пароль'
-  } else if (password.value.length < 8) {
-    validationErrors.password = 'Пароль должен быть не короче 8 символов'
-  }
-
-  return !validationErrors.username && !validationErrors.email && !validationErrors.password
+  return !validationErrors.email && !validationErrors.password
 }
 
 async function onSubmit() {

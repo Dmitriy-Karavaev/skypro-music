@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 
 // тасование Фишера–Йетса: честный случайный порядок без повторов
-function shuffleArray(arr) {
+export function shuffleArray(arr) {
   const copy = [...arr]
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))

@@ -2,15 +2,8 @@
 const { tracks } = useTracks()
 const filters = useFiltersStore()
 
-const authors = computed(() =>
-  [...new Set(tracks.value.map((t) => t.author))].filter(Boolean).sort()
-)
-
-const genres = computed(() =>
-  [...new Set(tracks.value.flatMap((t) => t.genre ?? []))]
-    .filter(Boolean)
-    .sort()
-)
+const authors = computed(() => getUniqueList(tracks.value, 'author'))
+const genres = computed(() => getUniqueGenres(tracks.value))
 
 // подсветка кнопки, по которой применён фильтр
 function isActive(type) {
