@@ -1,4 +1,8 @@
 <script setup>
+definePageMeta({
+  layout: 'auth',
+})
+
 useHead({ title: 'Skypro.Music — Регистрация' })
 
 const auth = useAuth()
@@ -69,9 +73,11 @@ async function onSubmit() {
     <h2 class="centerblock__h2">Регистрация</h2>
 
     <form class="signup__form" novalidate @submit.prevent="onSubmit">
-      <label class="signup__field">
+      <label class="signup__field" for="signup-username">
         <input
+          id="signup-username"
           v-model="username"
+          name="username"
           type="text"
           placeholder="Имя"
           autocomplete="name"
@@ -82,11 +88,13 @@ async function onSubmit() {
         </span>
       </label>
 
-      <label class="signup__field">
+      <label class="signup__field" for="signup-email">
         <input
+          id="signup-email"
           v-model="email"
+          name="email"
           type="email"
-          placeholder="Почта"
+          placeholder="Почta"
           autocomplete="email"
           :class="{ signup__input_error: validationErrors.email }"
         />
@@ -95,9 +103,11 @@ async function onSubmit() {
         </span>
       </label>
 
-      <label class="signup__field">
+      <label class="signup__field" for="signup-password">
         <input
+          id="signup-password"
           v-model="password"
+          name="password"
           type="password"
           placeholder="Пароль"
           autocomplete="new-password"
@@ -120,6 +130,7 @@ async function onSubmit() {
     </form>
   </div>
 </template>
+
 
 <style scoped>
 .signup__form {

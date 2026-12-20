@@ -1,4 +1,8 @@
 <script setup>
+definePageMeta({
+  layout: 'auth',
+})
+
 useHead({ title: 'Skypro.Music — Вход' })
 
 const auth = useAuth()
@@ -62,9 +66,11 @@ async function onSubmit() {
     <h2 class="centerblock__h2">Вход</h2>
 
     <form class="signin__form" novalidate @submit.prevent="onSubmit">
-      <label class="signin__field">
+      <label class="signin__field" for="signin-email">
         <input
+          id="signin-email"
           v-model="email"
+          name="email"
           type="email"
           placeholder="Почта"
           autocomplete="email"
@@ -75,9 +81,11 @@ async function onSubmit() {
         </span>
       </label>
 
-      <label class="signin__field">
+      <label class="signin__field" for="signin-password">
         <input
+          id="signin-password"
           v-model="password"
+          name="password"
           type="password"
           placeholder="Пароль"
           autocomplete="current-password"
