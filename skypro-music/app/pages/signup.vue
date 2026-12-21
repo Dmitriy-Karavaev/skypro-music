@@ -69,7 +69,7 @@ async function onSubmit() {
           placeholder="Имя"
           autocomplete="name"
           :class="{ signup__input_error: validationErrors.username }"
-        />
+        >
         <span v-if="validationErrors.username" class="signup__error">
           {{ validationErrors.username }}
         </span>
@@ -84,7 +84,7 @@ async function onSubmit() {
           placeholder="Почta"
           autocomplete="email"
           :class="{ signup__input_error: validationErrors.email }"
-        />
+        >
         <span v-if="validationErrors.email" class="signup__error">
           {{ validationErrors.email }}
         </span>
@@ -99,7 +99,7 @@ async function onSubmit() {
           placeholder="Пароль"
           autocomplete="new-password"
           :class="{ signup__input_error: validationErrors.password }"
-        />
+        >
         <span v-if="validationErrors.password" class="signup__error">
           {{ validationErrors.password }}
         </span>

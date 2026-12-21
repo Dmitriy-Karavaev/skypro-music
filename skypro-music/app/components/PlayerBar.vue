@@ -131,7 +131,7 @@ const {
                   background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)`,
                 }"
                 @input="updateVolume"
-              />
+              >
             </div>
           </div>
         </div>

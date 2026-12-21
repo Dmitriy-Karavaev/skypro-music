@@ -26,17 +26,17 @@ const { user, isAuthenticated, logout } = useAuth();
       <div class="sidebar__list">
         <div class="sidebar__item">
           <a class="sidebar__link" href="#">
-            <img class="sidebar__img" src="/img/playlist01.png" alt="Плейлист дня" />
+            <img class="sidebar__img" src="/img/playlist01.png" alt="Плейлист дня" >
           </a>
         </div>
         <div class="sidebar__item">
           <a class="sidebar__link" href="#">
-            <img class="sidebar__img" src="/img/playlist02.png" alt="Плейлист дня" />
+            <img class="sidebar__img" src="/img/playlist02.png" alt="Плейлист дня" >
           </a>
         </div>
         <div class="sidebar__item">
           <a class="sidebar__link" href="#">
-            <img class="sidebar__img" src="/img/playlist03.png" alt="Плейлист дня" />
+            <img class="sidebar__img" src="/img/playlist03.png" alt="Плейлист дня" >
           </a>
         </div>
       </div>

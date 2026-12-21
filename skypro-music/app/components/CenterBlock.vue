@@ -6,7 +6,7 @@
       <svg class="search__svg">
         <use xlink:href="/img/icon/sprite.svg#icon-search" />
       </svg>
-      <input class="search__text" type="search" placeholder="Поиск" name="search" />
+      <input class="search__text" type="search" placeholder="Поиск" name="search" >
     </div>
     <h2 class="centerblock__h2">Треки</h2>
     <FilterControls />
