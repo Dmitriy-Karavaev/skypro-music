@@ -1,5 +1,5 @@
 <script setup>
-const { user, isAuthenticated, logout } = useAuth()
+const { user, isAuthenticated, logout } = useAuth();
 </script>
 
 <template>
@@ -11,11 +11,7 @@ const { user, isAuthenticated, logout } = useAuth()
         </NuxtLink>
         <template v-else>
           <p class="sidebar__personal-name">{{ user?.username }}</p>
-          <button
-            class="sidebar__icon sidebar__icon_button"
-            aria-label="Выйти"
-            @click="logout"
-          >
+          <button class="sidebar__icon sidebar__icon_button" aria-label="Выйти" @click="logout">
             <svg>
               <use xlink:href="/img/icon/sprite.svg#logout" />
             </svg>
@@ -30,17 +26,17 @@ const { user, isAuthenticated, logout } = useAuth()
       <div class="sidebar__list">
         <div class="sidebar__item">
           <a class="sidebar__link" href="#">
-            <img class="sidebar__img" src="/img/playlist01.png" alt="Плейлист дня" >
+            <img class="sidebar__img" src="/img/playlist01.png" alt="Плейлист дня" />
           </a>
         </div>
         <div class="sidebar__item">
           <a class="sidebar__link" href="#">
-            <img class="sidebar__img" src="/img/playlist02.png" alt="Плейлист дня" >
+            <img class="sidebar__img" src="/img/playlist02.png" alt="Плейлист дня" />
           </a>
         </div>
         <div class="sidebar__item">
           <a class="sidebar__link" href="#">
-            <img class="sidebar__img" src="/img/playlist03.png" alt="Плейлист дня" >
+            <img class="sidebar__img" src="/img/playlist03.png" alt="Плейлист дня" />
           </a>
         </div>
       </div>

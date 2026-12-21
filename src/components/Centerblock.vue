@@ -1,6 +1,6 @@
 <script setup>
 import FilterControls from './FilterControls.vue'
-import Playlist from './Playlist.vue'
+import PlayList from './PlayList.vue'
 </script>
 
 <template>

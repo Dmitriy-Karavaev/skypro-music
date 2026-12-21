@@ -1,51 +1,55 @@
 <script setup>
 definePageMeta({
   layout: 'auth',
-})
+});
 
-useHead({ title: 'Skypro.Music — Регистрация' })
+useHead({ title: 'Skypro.Music — Регистрация' });
 
-const auth = useAuth()
+const auth = useAuth();
 
-const username = ref('')
-const email = ref('')
-const password = ref('')
+const username = ref('');
+const email = ref('');
+const password = ref('');
 
-const validationErrors = reactive({ username: '', email: '', password: '' })
-const serverError = ref('')
+const validationErrors = reactive({ username: '', email: '', password: '' });
+const serverError = ref('');
 
 function validate() {
-  validationErrors.email = validateEmail(email.value)
-  validationErrors.password = validatePassword(password.value)
-  serverError.value = ''
+  validationErrors.email = validateEmail(email.value);
+  validationErrors.password = validatePassword(password.value);
+  serverError.value = '';
 
-  return !validationErrors.email && !validationErrors.password
+  return !validationErrors.email && !validationErrors.password;
 }
 
 async function onSubmit() {
-  if (!validate()) return
+  if (!validate()) return;
 
   try {
-    await auth.signup(email.value.trim(), password.value, username.value.trim())
-    navigateTo('/')
+    await auth.signup(email.value.trim(), password.value, username.value.trim());
+    navigateTo('/');
   } catch (err) {
-    console.error('Ошибка запроса:', err)
-    const status = err?.status ?? err?.statusCode ?? err?.response?.status
+    console.error('Ошибка запроса:', err);
+    const status = err?.status ?? err?.statusCode ?? err?.response?.status;
     if (status === 401) {
-      serverError.value = 'Пользователь с такой почтой и паролем не найден'
+      serverError.value = 'Пользователь с такой почтой и паролем не найден';
     } else if (status === 400) {
-      const d = err?.data ?? {}
+      const d = err?.data ?? {};
       serverError.value =
-        d.email?.[0] ?? d.username?.[0] ?? d.password?.[0] ?? d.detail ?? 'Проверьте правильность данных'
+        d.email?.[0] ??
+        d.username?.[0] ??
+        d.password?.[0] ??
+        d.detail ??
+        'Проверьте правильность данных';
     } else if (status === 403) {
-      serverError.value = err?.data?.detail ?? 'Пользователь с такой почтой уже существует'
+      serverError.value = err?.data?.detail ?? 'Пользователь с такой почтой уже существует';
     } else {
       showError(
         createError({
           statusCode: 503,
           statusMessage: 'Сервер не отвечает. Попробуйте позже',
         })
-      )
+      );
     }
   }
 }
@@ -65,7 +69,7 @@ async function onSubmit() {
           placeholder="Имя"
           autocomplete="name"
           :class="{ signup__input_error: validationErrors.username }"
-        >
+        />
         <span v-if="validationErrors.username" class="signup__error">
           {{ validationErrors.username }}
         </span>
@@ -80,7 +84,7 @@ async function onSubmit() {
           placeholder="Почta"
           autocomplete="email"
           :class="{ signup__input_error: validationErrors.email }"
-        >
+        />
         <span v-if="validationErrors.email" class="signup__error">
           {{ validationErrors.email }}
         </span>
@@ -95,7 +99,7 @@ async function onSubmit() {
           placeholder="Пароль"
           autocomplete="new-password"
           :class="{ signup__input_error: validationErrors.password }"
-        >
+        />
         <span v-if="validationErrors.password" class="signup__error">
           {{ validationErrors.password }}
         </span>
@@ -107,13 +111,10 @@ async function onSubmit() {
 
       <button class="signup__button" type="submit">Зарегистрироваться</button>
 
-      <p class="signup__hint">
-        Уже есть аккаунт? <NuxtLink to="/signin">Войдите</NuxtLink>
-      </p>
+      <p class="signup__hint">Уже есть аккаунт? <NuxtLink to="/signin">Войдите</NuxtLink></p>
     </form>
   </div>
 </template>
-
 
 <style scoped>
 .signup__form {

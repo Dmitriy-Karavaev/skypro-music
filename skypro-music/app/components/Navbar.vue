@@ -1,7 +1,7 @@
 <script setup>
 useHead({
   title: 'Skypro.Music — Мой плейлист',
-})
+});
 </script>
 
 <template>

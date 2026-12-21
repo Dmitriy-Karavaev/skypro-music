@@ -1,49 +1,49 @@
 <script setup>
 definePageMeta({
   layout: 'auth',
-})
+});
 
-useHead({ title: 'Skypro.Music — Вход' })
+useHead({ title: 'Skypro.Music — Вход' });
 
-const auth = useAuth()
+const auth = useAuth();
 
-const email = ref('')
-const password = ref('')
+const email = ref('');
+const password = ref('');
 
 // ошибки: поле → текст ошибки, если пусто — ошибки нет
-const validationErrors = reactive({ email: '', password: '' })
+const validationErrors = reactive({ email: '', password: '' });
 
 // ошибка от сервера (неверный логин/пароль, сервер недоступен)
-const serverError = ref('')
+const serverError = ref('');
 
 function validate() {
-  validationErrors.email = validateEmail(email.value)
-  validationErrors.password = validatePassword(password.value)
-  serverError.value = ''
+  validationErrors.email = validateEmail(email.value);
+  validationErrors.password = validatePassword(password.value);
+  serverError.value = '';
 
-  return !validationErrors.email && !validationErrors.password
+  return !validationErrors.email && !validationErrors.password;
 }
 
 async function onSubmit() {
-  if (!validate()) return
+  if (!validate()) return;
 
   try {
-    await auth.login(email.value.trim(), password.value)
-    navigateTo('/')
+    await auth.login(email.value.trim(), password.value);
+    navigateTo('/');
   } catch (err) {
-    console.error('Ошибка запроса:', err)
-    const status = err?.status ?? err?.statusCode ?? err?.response?.status
+    console.error('Ошибка запроса:', err);
+    const status = err?.status ?? err?.statusCode ?? err?.response?.status;
     if (status === 401) {
-      serverError.value = 'Пользователь с такой почтой и паролем не найден'
+      serverError.value = 'Пользователь с такой почтой и паролем не найден';
     } else if (status === 400) {
-      serverError.value = err?.data?.detail ?? 'Проверьте правильность данных'
+      serverError.value = err?.data?.detail ?? 'Проверьте правильность данных';
     } else {
       showError(
         createError({
           statusCode: 503,
           statusMessage: 'Сервер не отвечает. Попробуйте позже',
         })
-      )
+      );
     }
   }
 }
@@ -63,7 +63,7 @@ async function onSubmit() {
           placeholder="Почта"
           autocomplete="email"
           :class="{ signin__input_error: validationErrors.email }"
-        >
+        />
         <span v-if="validationErrors.email" class="signin__error">
           {{ validationErrors.email }}
         </span>
@@ -78,7 +78,7 @@ async function onSubmit() {
           placeholder="Пароль"
           autocomplete="current-password"
           :class="{ signin__input_error: validationErrors.password }"
-        >
+        />
         <span v-if="validationErrors.password" class="signin__error">
           {{ validationErrors.password }}
         </span>
@@ -86,9 +86,7 @@ async function onSubmit() {
 
       <NotificationBar :show="!!serverError" :message="serverError" />
 
-      <button class="signin__button" type="submit">
-        Войти
-      </button>
+      <button class="signin__button" type="submit">Войти</button>
 
       <p class="signin__hint">
         Ещё нет аккаунта? <NuxtLink to="/signup">Зарегистрируйтесь</NuxtLink>

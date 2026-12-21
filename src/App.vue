@@ -1,7 +1,7 @@
 <script setup>
-import Navbar from './components/Navbar.vue'
-import Centerblock from './components/Centerblock.vue'
-import Sidebar from './components/Sidebar.vue'
+import NavBar from './components/NavBar.vue'
+import CenterBlock from './components/CenterBlock.vue'
+import SideBar from './components/SideBar.vue'
 import PlayerBar from './components/PlayerBar.vue'
 </script>
 
@@ -9,9 +9,9 @@ import PlayerBar from './components/PlayerBar.vue'
   <div class="wrapper">
     <div class="container">
       <main class="main">
-        <Navbar />
-        <Centerblock />
-        <Sidebar />
+        <NavBar />
+        <CenterBlock />
+        <SideBar />
       </main>
       <PlayerBar />
     </div>

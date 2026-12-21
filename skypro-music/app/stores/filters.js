@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { defineStore } from 'pinia';
 
 export const useFiltersStore = defineStore('filters', {
   state: () => ({
@@ -11,23 +11,21 @@ export const useFiltersStore = defineStore('filters', {
   }),
   actions: {
     toggleFilter(name) {
-      this.activeFilter = this.activeFilter === name ? null : name
+      this.activeFilter = this.activeFilter === name ? null : name;
     },
     applyFilter(type, value) {
       // повторный клик по тому же значению снимает фильтр
-      const same =
-        this.filterValue?.type === type && this.filterValue?.value === value
-      this.filterValue = same ? null : { type, value }
-      this.activeFilter = null
+      const same = this.filterValue?.type === type && this.filterValue?.value === value;
+      this.filterValue = same ? null : { type, value };
+      this.activeFilter = null;
     },
     setSortOrder(order) {
-      this.sortOrder = order
-      this.activeFilter = null
+      this.sortOrder = order;
+      this.activeFilter = null;
     },
     reset() {
-      this.filterValue = null
-      this.sortOrder = 'default'
+      this.filterValue = null;
+      this.sortOrder = 'default';
     },
   },
-})
-
+});

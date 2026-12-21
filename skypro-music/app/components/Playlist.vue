@@ -1,41 +1,40 @@
 <script setup>
+const { tracks, loading, error } = useTracks();
+const filters = useFiltersStore();
+const playerStore = usePlayerStore();
 
-const { tracks, loading, error } = useTracks()
-const filters = useFiltersStore()
-const playerStore = usePlayerStore()
- 
 const filteredTracks = computed(() => {
-  let list = tracks.value
+  let list = tracks.value;
 
-  const f = filters.filterValue
+  const f = filters.filterValue;
   if (f) {
     list = list.filter((t) => {
-      if (f.type === 'author') return t.author === f.value
-      if (f.type === 'genre') return (t.genre ?? []).includes(f.value)
-      return true
-    })
+      if (f.type === 'author') return t.author === f.value;
+      if (f.type === 'genre') return (t.genre ?? []).includes(f.value);
+      return true;
+    });
   }
 
-  const time = (t) => new Date(t.release_date).getTime() || 0
+  const time = (t) => new Date(t.release_date).getTime() || 0;
   if (filters.sortOrder === 'desc') {
-    list = [...list].sort((a, b) => time(b) - time(a)) // сначала новые
+    list = [...list].sort((a, b) => time(b) - time(a)); // сначала новые
   } else if (filters.sortOrder === 'asc') {
-    list = [...list].sort((a, b) => time(a) - time(b)) // сначала старые
+    list = [...list].sort((a, b) => time(a) - time(b)); // сначала старые
   }
 
-  return list
-})
- 
+  return list;
+});
+
 watch(
   filteredTracks,
   (list) => {
-    const next = JSON.stringify(list ?? [])
-    if (JSON.stringify(playerStore.playlist) !== next) {
-      playerStore.setPlaylist(list ?? [])
+    const next = JSON.stringify(list ?? []);
+    if (JSON.stringify(playerStore.playList) !== next) {
+      playerStore.setPlayList(list ?? []);
     }
   },
-  { immediate: true },
-)
+  { immediate: true }
+);
 </script>
 
 <template>
@@ -67,4 +66,3 @@ watch(
     </div>
   </div>
 </template>
-
