@@ -46,13 +46,13 @@ export const usePlayerStore = defineStore('player', {
       this.currentTrack = track;
     },
     setPlayList(tracks) {
-      this.PlayList = tracks ?? [];
+      this.playList = tracks ?? [];
 
-      if (this.isShuffle) this.shuffledPlayList = shuffleArray(this.PlayList);
+      if (this.isShuffle) this.shuffledPlayList = shuffleArray(this.playList);
     },
     setShuffle(value) {
       this.isShuffle = value;
-      if (this.isShuffle) this.shuffledPlayList = shuffleArray(this.PlayList);
+      if (this.isShuffle) this.shuffledPlayList = shuffleArray(this.playList);
     },
     toggleShuffle() {
       this.setShuffle(!this.isShuffle);
