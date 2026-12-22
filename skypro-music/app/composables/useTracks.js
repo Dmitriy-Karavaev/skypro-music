@@ -7,13 +7,10 @@ export const useTracks = () => {
     error,
   } = useFetch(`${API_URL}/catalog/track/all/`, { key: 'tracks' });
 
-  // в ответе API список треков лежит в поле data
   const tracks = computed(() => response.value?.data ?? []);
 
-  // статус запроса: pending = идёт загрузка
   const loading = computed(() => status.value === 'pending');
 
-  // ошибка запроса → показываем страницу ошибки
   watch(error, (err) => {
     if (err) {
       showError(
@@ -28,7 +25,6 @@ export const useTracks = () => {
   return { tracks, loading, error };
 };
 
-// форматирование длительности: секунды → «мин:сек»
 export const formatDuration = (seconds) => {
   if (!Number.isFinite(seconds)) return '--:--';
   const min = Math.floor(seconds / 60);

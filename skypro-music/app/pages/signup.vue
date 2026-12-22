@@ -15,11 +15,16 @@ const validationErrors = reactive({ username: '', email: '', password: '' });
 const serverError = ref('');
 
 function validate() {
+  validationErrors.username = validateUsername(username.value) ? '' : 'Введите имя';
   validationErrors.email = validateEmail(email.value);
   validationErrors.password = validatePassword(password.value);
   serverError.value = '';
 
-  return !validationErrors.email && !validationErrors.password;
+  return (
+    !validationErrors.username &&
+    !validationErrors.email &&
+    !validationErrors.password
+  );
 }
 
 async function onSubmit() {

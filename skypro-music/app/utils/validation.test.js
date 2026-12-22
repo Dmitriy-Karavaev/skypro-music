@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateEmail, validatePassword } from './validation';
+import { validateEmail, validatePassword, validateUsername } from './validation';
 
 describe('validateEmail', () => {
   it('пустое значение — ошибка', () => {
@@ -46,5 +46,19 @@ describe('validatePassword', () => {
 
   it('длинный пароль — без ошибки', () => {
     expect(validatePassword('a1b2c3d4e5f6')).toBe('');
+  });
+});
+
+describe('validateUsername', () => {
+  it('пустое значение — ошибка', () => {
+    expect(validateUsername('')).not.toBe('');
+  });
+
+  it('только пробелы — ошибка', () => {
+    expect(validateUsername('   ')).not.toBe('');
+  });
+
+  it('корректное имя — без ошибки', () => {
+    expect(validateUsername('Дмитрий')).toBe('');
   });
 });

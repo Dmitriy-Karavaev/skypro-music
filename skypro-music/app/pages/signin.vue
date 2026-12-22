@@ -10,10 +10,8 @@ const auth = useAuth();
 const email = ref('');
 const password = ref('');
 
-// ошибки: поле → текст ошибки, если пусто — ошибки нет
 const validationErrors = reactive({ email: '', password: '' });
 
-// ошибка от сервера (неверный логин/пароль, сервер недоступен)
 const serverError = ref('');
 
 function validate() {

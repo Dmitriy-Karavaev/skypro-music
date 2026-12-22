@@ -1,5 +1,4 @@
 <script setup>
-// деструктурируем: refs верхнего уровня Vue разворачивает в шаблоне сам
 const { isAuthenticated, logout } = useAuth();
 const menuOpen = ref(false);
 </script>

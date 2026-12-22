@@ -13,7 +13,6 @@ export const useLikes = () => {
     }
   }
 
-  // восстановление лайков — только после гидратации, на клиенте
   if (import.meta.client) {
     onMounted(() => {
       try {
@@ -30,7 +29,7 @@ export const useLikes = () => {
         try {
           localStorage.setItem('skypro-music:likes', JSON.stringify(list));
         } catch {
-          // ошибка ignored: при отсутствии сети считаем трек нелайкнутым
+          // localStorage недоступен (приватный режим, квота) — сохранение пропускаем
         }
       },
       { deep: true }

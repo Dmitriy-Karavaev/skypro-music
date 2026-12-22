@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia';
 
-// тасование Фишера–Йетса: честный случайный порядок без повторов
 export function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -10,7 +9,6 @@ export function shuffleArray(arr) {
   return copy;
 }
 
-// единый ключ трека независимо от формата API (_id или id)
 export const trackId = (t) => t._id ?? t.id;
 
 export const usePlayerStore = defineStore('player', {
@@ -27,7 +25,6 @@ export const usePlayerStore = defineStore('player', {
   }),
 
   getters: {
-    // активный порядок воспроизведения: обычный или перемешанный
     activePlayList: (state) => (state.isShuffle ? state.shuffledPlayList : state.playList),
     canNext() {
       if (!this.currentTrack) return false;

@@ -1,11 +1,9 @@
 const API_URL = 'https://webdev-music-003b5b991590.herokuapp.com';
 
 export const useAuth = () => {
-  // данные о пользователе теперь живут в store
   const userStore = useUserStore();
 
   async function login(email, password) {
-    // /user/token/ проверяет пару логин+пароль и выдаёт токены
     const tokens = await $fetch(`${API_URL}/user/token/`, {
       method: 'POST',
       body: { email, password },
@@ -16,7 +14,6 @@ export const useAuth = () => {
       body: { email, password },
     });
 
-    // сохранение данных при входе — через action стора
     userStore.setUser(userData);
 
     if (import.meta.client) {
@@ -32,13 +29,11 @@ export const useAuth = () => {
       body: { email, password, username },
     });
 
-    // после регистрации сразу входим, чтобы не заставлять логиниться дважды
     await login(email, password);
     return userData;
   }
 
   function logout() {
-    // стирание данных при выходе — через action стора
     userStore.clearUser();
     if (import.meta.client) {
       localStorage.removeItem('skypro-music:tokens');

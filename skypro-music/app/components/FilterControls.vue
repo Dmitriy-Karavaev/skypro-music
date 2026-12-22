@@ -5,12 +5,10 @@ const filters = useFiltersStore();
 const authors = computed(() => getUniqueList(tracks.value, 'author'));
 const genres = computed(() => getUniqueGenres(tracks.value));
 
-// подсветка кнопки, по которой применён фильтр
 function isActive(type) {
   return filters.filterValue?.type === type;
 }
 
-// кнопка «году выпуска» активна, когда выбран порядок, отличный от умолчания
 function isYearActive() {
   return filters.sortOrder !== 'default';
 }

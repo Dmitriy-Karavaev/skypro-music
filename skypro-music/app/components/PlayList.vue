@@ -1,4 +1,8 @@
 <script setup>
+const props = defineProps({
+  searchQuery: { type: String, default: '' },
+});
+
 const { tracks, loading, error } = useTracks();
 const filters = useFiltersStore();
 const playerStore = usePlayerStore();
@@ -15,11 +19,20 @@ const filteredTracks = computed(() => {
     });
   }
 
+  const query = props.searchQuery.trim().toLowerCase();
+  if (query) {
+    list = list.filter(
+      (t) =>
+        t.name.toLowerCase().includes(query) ||
+        t.author.toLowerCase().includes(query),
+    );
+  }
+
   const time = (t) => new Date(t.release_date).getTime() || 0;
   if (filters.sortOrder === 'desc') {
-    list = [...list].sort((a, b) => time(b) - time(a)); // сначала новые
+    list = [...list].sort((a, b) => time(b) - time(a));
   } else if (filters.sortOrder === 'asc') {
-    list = [...list].sort((a, b) => time(a) - time(b)); // сначала старые
+    list = [...list].sort((a, b) => time(a) - time(b));
   }
 
   return list;
@@ -57,6 +70,9 @@ watch(
       <div class="playlist__status">
         Не удалось загрузить треки. Проверьте подключение к интернету и обновите страницу
       </div>
+    </div>
+    <div v-else-if="!tracks.length" class="content__playlist playlist">
+      <div class="playlist__status">Нет треков</div>
     </div>
     <div v-else-if="!filteredTracks.length" class="content__playlist playlist">
       <div class="playlist__status">Ничего не найдено по выбранному фильтру</div>

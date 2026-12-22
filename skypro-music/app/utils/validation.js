@@ -1,4 +1,4 @@
-// Проверка почты: возвращает текст ошибки или пустую строку, если всё в порядке
+// Проверка почты: 
 export function validateEmail(email) {
   const value = email.trim();
 
@@ -8,10 +8,17 @@ export function validateEmail(email) {
   return '';
 }
 
-// Проверка пароля: возвращает текст ошибки или пустую строку, если всё в порядке
+// Проверка пароля: 
 export function validatePassword(password) {
   if (!password) return 'Укажите пароль';
   if (password.length < 8) return 'Пароль должен быть не короче 8 символов';
+
+  return '';
+}
+
+// Проверка имени: 
+export function validateUsername(username) {
+  if (username.trim() === '') return 'Введите имя';
 
   return '';
 }
