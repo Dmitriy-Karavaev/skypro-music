@@ -1,5 +1,6 @@
 <script setup>
 const playerStore = usePlayerStore();
+const { isLiked, toggleLike } = useLikes();
 
 const { isPlaying, progress, currentTrack, volume, isShuffle, isLoop, canNext, canPrev } =
   storeToRefs(playerStore);
@@ -17,6 +18,10 @@ const {
   handleProgressClick,
   isLoading,
 } = useAudioPlayer();
+
+const onLikeClick = () => {
+  if (currentTrack.value) toggleLike(currentTrack.value);
+};
 </script>
 
 <template>
@@ -97,7 +102,11 @@ const {
             </div>
 
             <div class="track-play__like-dis">
-              <div class="track-play__like _btn-icon">
+              <div
+                class="track-play__like _btn-icon"
+                 :class="{ 'track-play__like_active': currentTrack && isLiked(currentTrack) }"
+                @click="onLikeClick"
+              >
                 <svg class="track-play__like-svg">
                   <use xlink:href="/img/icon/sprite.svg#icon-like" />
                 </svg>
@@ -170,6 +179,10 @@ const {
 
 .player__btn-icon_active svg {
   fill: #ffffff;
+}
+
+.track-play__like_active svg {
+  fill: #6aeeb7;
 }
 
 .player__pause {

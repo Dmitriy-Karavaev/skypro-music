@@ -6,12 +6,10 @@ const props = defineProps({
   },
 });
 
-// кнопка «На главную» — чистим ошибку и уводим на главную
 function goHome() {
   clearError({ redirect: '/' });
 }
 
-// человеческий текст вместо технического
 const title = computed(() => {
   if (props.error?.statusCode === 404) return 'Страница не найдена';
   if (props.error?.statusCode === 401) return 'Не авторизован';

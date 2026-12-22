@@ -4,7 +4,6 @@ import { trackId, usePlayerStore } from '~/stores/player';
 export function useAudioPlayer() {
   const playerStore = usePlayerStore();
 
-  // индикатор загрузки трека
   const isLoading = ref(false);
 
   let loadedTrackId = null;

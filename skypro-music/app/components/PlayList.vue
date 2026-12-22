@@ -75,7 +75,7 @@ watch(
       <div class="playlist__status">Нет треков</div>
     </div>
     <div v-else-if="!filteredTracks.length" class="content__playlist playlist">
-      <div class="playlist__status">Ничего не найдено по выбранному фильтру</div>
+      <div class="playlist__status">Ничего не найдено</div>
     </div>
     <div v-else class="content__playlist playlist">
       <TrackItem v-for="track in filteredTracks" :key="trackId(track)" :track="track" />
