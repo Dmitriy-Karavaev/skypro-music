@@ -1,16 +1,15 @@
+## Backend (REST API)
 
-# Skypro.Music
+Сервер на Express.js с базой данных MongoDB (mongoose) находится в папке `src`.
 
-Учебный музыкальный сервис: каталог треков, избранное, аудиоплеер.
+### Стек
+- Node.js, Express.js
+- MongoDB, mongoose
+- nodemon — режим разработки
+- dotenv — конфигурация через .env
 
-## Стек
-
-- Vue 3 + Nuxt (Composition API, автоимпорты)
-- Pinia (stores: player, filters, user)
-- Vitest — тесты компосаблов и сторов
-
-## Запуск
+### Запуск сервера
+Файл `.env` создаётся по образцу `.env.example`. Перед запуском должна работать MongoDB (mongod).
 
 ```bash
-npm install
-npm run dev
+npm run server
