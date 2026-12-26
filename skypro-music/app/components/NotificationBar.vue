@@ -9,7 +9,7 @@ defineProps({
   show: { type: Boolean, default: false },
   message: { type: String, default: '' },
   type: { type: String, default: 'error' },
-})
+});
 </script>
 
 <style scoped>

@@ -8,7 +8,9 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",
@@ -25,6 +27,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "happy-dom": "^21.0.4",
+    "prettier": "^3.10.3",
     "vitest": "^5.1.2"
   }
 }

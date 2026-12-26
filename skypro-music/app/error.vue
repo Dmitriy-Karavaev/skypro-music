@@ -4,25 +4,21 @@ const props = defineProps({
     type: Object,
     default: null,
   },
-})
+});
 
-// кнопка «На главную» — чистим ошибку и уводим на главную
 function goHome() {
-  clearError({ redirect: '/' })
+  clearError({ redirect: '/' });
 }
 
-// человеческий текст вместо технического
 const title = computed(() => {
-  if (props.error?.statusCode === 404) return 'Страница не найдена'
-  if (props.error?.statusCode === 401) return 'Не авторизован'
-  return 'Что-то пошло не так'
-})
+  if (props.error?.statusCode === 404) return 'Страница не найдена';
+  if (props.error?.statusCode === 401) return 'Не авторизован';
+  return 'Что-то пошло не так';
+});
 
 const message = computed(
-  () =>
-    props.error?.statusMessage ||
-    'Попробуйте обновить страницу или вернуться на главную'
-)
+  () => props.error?.statusMessage || 'Попробуйте обновить страницу или вернуться на главную'
+);
 </script>
 
 <template>
@@ -31,9 +27,7 @@ const message = computed(
       <h1 class="error-page__code">{{ error?.statusCode ?? 500 }}</h1>
       <p class="error-page__title">{{ title }}</p>
       <p class="error-page__text">{{ message }}</p>
-      <button class="error-page__button _btn-text" @click="goHome">
-        На главную
-      </button>
+      <button class="error-page__button _btn-text" @click="goHome">На главную</button>
     </div>
   </div>
 </template>

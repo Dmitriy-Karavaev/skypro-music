@@ -1,17 +1,27 @@
 <script setup>
+const playerStore = usePlayerStore();
+const { isLiked, toggleLike } = useLikes();
 
-const playerStore = usePlayerStore()
-
-const {
-  isPlaying, progress, currentTrack, volume,
-  isShuffle, isLoop, canNext, canPrev,
-} = storeToRefs(playerStore)
+const { isPlaying, progress, currentTrack, volume, isShuffle, isLoop, canNext, canPrev } =
+  storeToRefs(playerStore);
 
 const {
-  initPlayer, onPlay, onPause, togglePlay,
-  handleTimeUpdate, handleTrackEnd, updateVolume, next, prev, handleProgressClick,
+  initPlayer,
+  onPlay,
+  onPause,
+  togglePlay,
+  handleTimeUpdate,
+  handleTrackEnd,
+  updateVolume,
+  next,
+  prev,
+  handleProgressClick,
   isLoading,
-} = useAudioPlayer()
+} = useAudioPlayer();
+
+const onLikeClick = () => {
+  if (currentTrack.value) toggleLike(currentTrack.value);
+};
 </script>
 
 <template>
@@ -23,7 +33,11 @@ const {
       <div class="bar__player-block">
         <div class="bar__player player">
           <div class="player__controls">
-            <div class="player__btn-prev" :class="{ 'player__btn-prev_disabled': !canPrev }" @click="prev">
+            <div
+              class="player__btn-prev"
+              :class="{ 'player__btn-prev_disabled': !canPrev }"
+              @click="prev"
+            >
               <svg class="player__btn-prev-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-prev" />
               </svg>
@@ -39,17 +53,29 @@ const {
                 <span />
               </span>
             </div>
-            <div class="player__btn-next" :class="{ 'player__btn-next_disabled': !canNext }" @click="next">
+            <div
+              class="player__btn-next"
+              :class="{ 'player__btn-next_disabled': !canNext }"
+              @click="next"
+            >
               <svg class="player__btn-next-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-next" />
               </svg>
             </div>
-            <div class="player__btn-repeat _btn-icon" :class="{ 'player__btn-icon_active': isLoop }" @click="playerStore.toggleLoop()">
+            <div
+              class="player__btn-repeat _btn-icon"
+              :class="{ 'player__btn-icon_active': isLoop }"
+              @click="playerStore.toggleLoop()"
+            >
               <svg class="player__btn-repeat-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-repeat" />
               </svg>
             </div>
-            <div class="player__btn-shuffle _btn-icon" :class="{ 'player__btn-icon_active': isShuffle }" @click="playerStore.toggleShuffle()">
+            <div
+              class="player__btn-shuffle _btn-icon"
+              :class="{ 'player__btn-icon_active': isShuffle }"
+              @click="playerStore.toggleShuffle()"
+            >
               <svg class="player__btn-shuffle-svg">
                 <use xlink:href="/img/icon/sprite.svg#icon-shuffle" />
               </svg>
@@ -76,7 +102,11 @@ const {
             </div>
 
             <div class="track-play__like-dis">
-              <div class="track-play__like _btn-icon">
+              <div
+                class="track-play__like _btn-icon"
+                 :class="{ 'track-play__like_active': currentTrack && isLiked(currentTrack) }"
+                @click="onLikeClick"
+              >
                 <svg class="track-play__like-svg">
                   <use xlink:href="/img/icon/sprite.svg#icon-like" />
                 </svg>
@@ -98,14 +128,32 @@ const {
               </svg>
             </div>
             <div class="volume__progress _btn">
-              <input class="volume__progress-line _btn" type="range" name="range" min="0" max="100" step="1" :value="volume" :style="{ background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)` }" @input="updateVolume" >
+              <input
+                class="volume__progress-line _btn"
+                type="range"
+                name="range"
+                min="0"
+                max="100"
+                step="1"
+                :value="volume"
+                :style="{
+                  background: `linear-gradient(to right, #fff ${volume}%, #6a6a6a ${volume}%)`,
+                }"
+                @input="updateVolume"
+              >
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <audio :ref="initPlayer" @play="onPlay" @pause="onPause" @timeupdate="handleTimeUpdate" @ended="handleTrackEnd" />
+    <audio
+      :ref="initPlayer"
+      @play="onPlay"
+      @pause="onPause"
+      @timeupdate="handleTimeUpdate"
+      @ended="handleTrackEnd"
+    />
   </div>
 </template>
 
@@ -131,6 +179,10 @@ const {
 
 .player__btn-icon_active svg {
   fill: #ffffff;
+}
+
+.track-play__like_active svg {
+  fill: #6aeeb7;
 }
 
 .player__pause {

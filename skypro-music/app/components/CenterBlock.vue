@@ -1,4 +1,5 @@
 <script setup>
+const searchQuery = ref('');
 </script>
 
 <template>
@@ -7,18 +8,10 @@
       <svg class="search__svg">
         <use xlink:href="/img/icon/sprite.svg#icon-search" />
       </svg>
-      <input
-        class="search__text"
-        type="search"
-        placeholder="Поиск"
-        name="search"
-      >
+      <input v-model="searchQuery" class="search__text" type="search" placeholder="Поиск" name="search">
     </div>
     <h2 class="centerblock__h2">Треки</h2>
     <FilterControls />
-    <PlayList />
+    <PlayList :search-query="searchQuery" />
   </div>
 </template>
-
-<style scoped>
-</style>

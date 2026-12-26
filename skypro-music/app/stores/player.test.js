@@ -1,4 +1,4 @@
-// tests/shuffleArray.test.js
+
 import { describe, it, expect } from 'vitest';
 import { shuffleArray } from './player';
 
@@ -20,7 +20,6 @@ describe('shuffleArray', () => {
     expect(arr).toEqual([1, 2, 3, 4, 5]);
   });
 
-  // вот он — новый тест:
   it('возвращает новый массив, а не ссылку на исходный', () => {
     const arr = [1, 2, 3];
     expect(shuffleArray(arr)).not.toBe(arr);

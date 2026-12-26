@@ -1,9 +1,9 @@
 <script setup>
-const route = useRoute()
+const route = useRoute();
 
 useHead({
   title: `Skypro.Music — ${route.params.id}`,
-})
+});
 </script>
 
 <template>

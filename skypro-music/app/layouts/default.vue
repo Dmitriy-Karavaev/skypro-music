@@ -1,7 +1,6 @@
 <script setup>
-// деструктурируем: refs верхнего уровня Vue разворачивает в шаблоне сам
-const { isAuthenticated, logout } = useAuth()
-const menuOpen = ref(false)
+const { isAuthenticated, logout } = useAuth();
+const menuOpen = ref(false);
 </script>
 
 <template>
@@ -10,8 +9,14 @@ const menuOpen = ref(false)
       <main class="main">
         <nav class="main__nav nav">
           <div class="nav__logo logo">
-            <NuxtImg class="logo__image" src="/img/logo.png" alt="Логотип" width="113" height="17" placeholder />
-
+            <NuxtImg
+              class="logo__image"
+              src="/img/logo.png"
+              alt="Логотип"
+              width="113"
+              height="17"
+              placeholder
+            />
           </div>
           <div class="nav__burger burger" @click="menuOpen = !menuOpen">
             <span class="burger__line" />
@@ -31,9 +36,7 @@ const menuOpen = ref(false)
                   <NuxtLink v-if="!isAuthenticated" to="/signin" class="menu__link">
                     Войти
                   </NuxtLink>
-                  <button v-else class="menu__link menu__link_button" @click="logout">
-                    Выйти
-                  </button>
+                  <button v-else class="menu__link menu__link_button" @click="logout">Выйти</button>
                   <template #fallback>
                     <NuxtLink to="/signin" class="menu__link">Войти</NuxtLink>
                   </template>

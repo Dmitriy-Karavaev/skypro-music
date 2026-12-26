@@ -4,14 +4,14 @@ const props = defineProps({
     type: Object,
     required: true,
   },
-})
+});
 
-const { playTrack } = useAudioPlayer()
-const { isLiked, toggleLike } = useLikes()
+const { playTrack } = useAudioPlayer();
+const { isLiked, toggleLike } = useLikes();
 
-const selectTrack = () => playTrack(props.track)
+const selectTrack = () => playTrack(props.track);
 
-const onLike = () => toggleLike(props.track)
+const onLike = () => toggleLike(props.track);
 </script>
 
 <template>
